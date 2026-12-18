@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f4f4f5;
+  background: #101113;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #101113;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  color: #111315;
+  background: #e5b72f;
+}
+
+.hero-image {
+  background-image:
+    radial-gradient(ellipse at 82% 25%, rgba(229, 183, 47, .12), transparent 38%),
+    linear-gradient(90deg, rgba(13, 14, 15, .97) 0%, rgba(13, 14, 15, .86) 48%, rgba(13, 14, 15, .56) 100%),
+    linear-gradient(0deg, rgba(13, 14, 15, .72), transparent 35%),
+    url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2200&q=85');
+  background-position: center, center, center, center 43%;
+  background-size: cover;
+}
+
+.bg-white {
+  background-color: #191b1e !important;
+}
+
+.bg-cream {
+  background-color: #111315 !important;
+}
+
+.bg-ink {
+  background-color: #090a0b !important;
+}
+
+.bg-orange-50 {
+  background-color: #292518 !important;
+}
+
+.text-ink {
+  color: #f4f4f5 !important;
+}
+
+.text-muted {
+  color: #a1a1aa !important;
+}
+
+.text-slate-600,
+.text-slate-500,
+.text-slate-400 {
+  color: #a1a1aa !important;
+}
+
+.text-slate-300 {
+  color: #64666b !important;
+}
+
+.border-slate-100,
+.border-slate-200 {
+  border-color: #303236 !important;
+}
+
+input,
+select,
+textarea {
+  background-color: #101113;
+  color: #f4f4f5;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #777a80;
+}
+
+.service-image {
+  background-position: center;
+  background-size: cover;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.05);
+}
+
+.brand-track {
+  scrollbar-width: none;
+}
+
+.brand-track::-webkit-scrollbar {
+  display: none;
+}
+
+.bg-\[\#f7f3ef\] {
+  background-color: #1b1d20 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
