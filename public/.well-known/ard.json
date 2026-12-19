@@ -1,21 +1,42 @@
 {
   "name": "Oswal Genset Care",
-  "type": "service",
   "description": "Diesel generator sales, rental, AMC maintenance and emergency repair services in Chennai and Tamil Nadu.",
   "url": "https://www.oswalgensetcare.com/",
-  "contact": {
-    "telephone": "+91-74189-81555",
-    "email": "oswalgensetcare@gmail.com",
-    "address": "No. 13, 1st Street, Arulmurugan Nagar Extension, Thiruvalluvar Nagar, Keelkattalai, Chennai, Tamil Nadu 600117"
-  },
-  "services": [
-    "Diesel generator sales",
-    "Generator rental",
-    "Annual maintenance contracts",
-    "Emergency generator repair"
-  ],
-  "areaServed": [
-    "Chennai",
-    "Tamil Nadu"
+  "entries": [
+    {
+      "id": "homepage",
+      "name": "Oswal Genset Care",
+      "description": "Diesel generator sales, rental, AMC maintenance and emergency repair services in Chennai and Tamil Nadu.",
+      "url": "https://www.oswalgensetcare.com/",
+      "type": "website"
+    },
+    {
+      "id": "diesel-generator-sales",
+      "name": "Diesel Generator Sales",
+      "description": "Diesel generator sales from 5 kVA to 2,250 kVA.",
+      "url": "https://www.oswalgensetcare.com/diesel-generator-sales",
+      "type": "service"
+    },
+    {
+      "id": "generator-rentals",
+      "name": "Generator Rentals",
+      "description": "Temporary and standby diesel generator rental.",
+      "url": "https://www.oswalgensetcare.com/generator-rentals",
+      "type": "service"
+    },
+    {
+      "id": "generator-amc-maintenance",
+      "name": "Generator AMC and Maintenance",
+      "description": "Scheduled generator inspection and annual maintenance contracts.",
+      "url": "https://www.oswalgensetcare.com/generator-amc-maintenance",
+      "type": "service"
+    },
+    {
+      "id": "emergency-generator-repairs",
+      "name": "Emergency Generator Repair",
+      "description": "Emergency and 24/7 diesel generator repair support.",
+      "url": "https://www.oswalgensetcare.com/emergency-generator-repairs",
+      "type": "service"
+    }
   ]
 }
