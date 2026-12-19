@@ -488,7 +488,7 @@ function App() {
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex h-[56px] items-center gap-3 rounded-lg bg-ember px-6 text-sm font-extrabold text-[#111315] transition hover:brightness-110"><Phone size={17} /> Call {BUSINESS_PHONE_DISPLAY}</a>
-                <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello, I would like to enquire about generator repair and maintenance services.')}`} target="_blank" rel="noreferrer" className="inline-flex h-[56px] items-center gap-2 rounded-lg bg-emerald-500 px-6 text-sm font-extrabold text-white transition hover:bg-emerald-600"><MessageCircle size={17} /> WhatsApp Us</a>
+                <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello, I would like to enquire about generator repair and maintenance services.')}`} target="_blank" rel="noreferrer" className="inline-flex h-[56px] items-center gap-2 rounded-lg bg-emerald-500 px-6 text-sm font-extrabold text-[#071321] transition hover:bg-emerald-400"><MessageCircle size={17} /> WhatsApp Us</a>
               </div>
               <p className="mt-10 text-base leading-7 text-white/75">
                 Keep your power requirements clear. <span className="font-extrabold text-ember">Our team can help with the next service step.</span>
@@ -513,7 +513,7 @@ function App() {
             <div className="mt-11 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {services.map((service) => <article key={service.number} className="service-card group flex flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-card">
                 <div className="relative h-48 overflow-hidden bg-slate-200"><div className="service-image absolute inset-0" style={{ backgroundImage: `linear-gradient(0deg, rgba(11,27,43,.58), transparent 70%), url("${service.image}")` }} /><span className="absolute left-4 top-4 rounded-full bg-brand-blue px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0b1b2b]">{service.tag}</span></div>
-                <div className="flex flex-1 flex-col p-5"><div className="mb-3 text-xs font-bold tracking-widest text-brand-blue">{service.number}</div><h3 className="font-display text-lg font-extrabold tracking-tight"><a href={getServicePageUrl(service.slug)} className="transition hover:text-brand-blue">{service.title}</a></h3><p className="mt-2 min-h-[68px] flex-1 text-sm leading-6 text-muted">{service.description}</p><a href={getServicePageUrl(service.slug)} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-ember">Learn more <ArrowRight size={15} /></a><a href={getServiceWhatsappUrl(service.title)} target="_blank" rel="noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ember px-3 py-3 text-sm font-bold text-[#111315] transition hover:brightness-110"><MessageCircle size={16} /> Book Now (WhatsApp) <ArrowRight size={15} /></a></div>
+                <div className="flex flex-1 flex-col p-5"><div className="mb-3 text-xs font-bold tracking-widest text-brand-blue">{service.number}</div><h3 className="font-display text-lg font-extrabold tracking-tight"><a href={getServicePageUrl(service.slug)} className="transition hover:text-brand-blue">{service.title}</a></h3><p className="mt-2 min-h-[68px] flex-1 text-sm leading-6 text-muted">{service.description}</p><a href={getServicePageUrl(service.slug)} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-ember" aria-label={`View ${service.title} details`}>View {service.title} details <ArrowRight size={15} /></a><a href={getServiceWhatsappUrl(service.title)} target="_blank" rel="noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ember px-3 py-3 text-sm font-bold text-[#111315] transition hover:brightness-110"><MessageCircle size={16} /> Book Now (WhatsApp) <ArrowRight size={15} /></a></div>
               </article>)}
             </div>
           </div>
@@ -631,7 +631,7 @@ function App() {
                 >
                   <span>
                     <span className={`block font-display text-lg font-extrabold ${area.slug === 'kolkata' ? 'text-ember' : 'text-white'} group-hover:text-ember`}>{area.name}</span>
-                    <span className="mt-2 block text-xs text-white/45">Generator repair services</span>
+                    <span className="mt-2 block text-xs text-white/80">Generator repair services</span>
                   </span>
                 </a>
               ))}
@@ -651,7 +651,7 @@ function App() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a href={`tel:+${BUSINESS_PHONE}`} className="flex h-[56px] w-full items-center justify-center rounded-lg bg-ember px-7 text-sm font-extrabold text-[#111315] shadow-lg transition hover:brightness-110 sm:w-auto">Call Now: {BUSINESS_PHONE_DISPLAY}</a>
-              <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need emergency generator repair or AMC support.')}`} target="_blank" rel="noreferrer" className="flex h-[56px] w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-7 text-sm font-extrabold text-white transition hover:bg-emerald-600 sm:w-auto"><MessageCircle size={18} /> WhatsApp Us</a>
+              <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need emergency generator repair or AMC support.')}`} target="_blank" rel="noreferrer" className="flex h-[56px] w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-7 text-sm font-extrabold text-[#071321] transition hover:bg-emerald-400 sm:w-auto"><MessageCircle size={18} /> WhatsApp Us</a>
               <a href="#services" className="flex h-[56px] w-full items-center justify-center rounded-lg border border-ember/70 bg-[#0b1b2b]/30 px-7 text-sm font-extrabold text-ember transition hover:border-ember hover:bg-ember hover:text-[#111315] sm:w-auto">View Generator Services</a>
             </div>
           </div>
@@ -660,7 +660,7 @@ function App() {
 
       <div className="fixed bottom-5 right-5 z-30 flex flex-col gap-2">
         <a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-2 rounded-full bg-ember px-5 py-3 text-sm font-bold text-[#111315] shadow-xl transition hover:brightness-110"><Phone size={16} /> Call {BUSINESS_PHONE_DISPLAY}</a>
-        <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl transition hover:bg-emerald-600" aria-label="WhatsApp Oswal Genset Care"><MessageCircle size={16} /> WhatsApp</a>
+        <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-[#071321] shadow-xl transition hover:bg-emerald-400" aria-label="WhatsApp Oswal Genset Care"><MessageCircle size={16} /> WhatsApp</a>
       </div>
 
       <footer className="bg-ink py-14 text-white">
@@ -669,9 +669,9 @@ function App() {
             <div>
               <a href="/" className="inline-flex items-center" aria-label="Oswal Genset Care home"><img src={oswalLogo} alt="Oswal Genset Care Chennai and Tamil Nadu" width="192" height="56" loading="lazy" className="h-14 w-48 rounded-md bg-white object-cover" /></a>
               <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Diesel generator sales, rentals, AMC and 24/7 repair support for Chennai and nearby areas.</p>
-              <p className="mt-4 max-w-sm text-xs leading-6 text-white/55">{BUSINESS_ADDRESS}</p>
+              <p className="mt-4 max-w-sm text-xs leading-6 text-white/80">{BUSINESS_ADDRESS}</p>
               <a className="mt-3 flex items-center gap-2 text-sm text-white/75 transition hover:text-brand-blue" href={`mailto:${BUSINESS_EMAIL}`}><Mail size={15} /> {BUSINESS_EMAIL}</a>
-              <p className="mt-2 text-xs text-white/55">Key Contact: Manoharan B (CEO / Manager)</p>
+              <p className="mt-2 text-xs text-white/80">Key Contact: Manoharan B (CEO / Manager)</p>
               <a className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-ember transition hover:text-brand-blue" href="#about">Why Oswal Genset Care <ArrowRight size={15} /></a>
               <a className="mt-3 flex items-center gap-2 text-sm font-bold text-ember transition hover:text-brand-blue" href={`tel:+${BUSINESS_PHONE}`}><Phone size={15} /> 24/7 Helpline: {BUSINESS_PHONE_DISPLAY}</a>
             </div>
@@ -698,7 +698,7 @@ function App() {
               <a className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-ember transition hover:text-brand-blue" href="#areas">View all service areas <ArrowRight size={15} /></a>
             </div>
           </div>
-          <div className="flex flex-col justify-between gap-4 pt-6 text-xs text-white/45 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 pt-6 text-xs text-white/80 sm:flex-row sm:items-center">
             <span>© {new Date().getFullYear()} Oswal Genset Care. All rights reserved.</span>
             <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
               <a className="transition hover:text-brand-blue" href="#about">About Us</a>

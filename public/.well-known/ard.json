@@ -1,0 +1,21 @@
+{
+  "name": "Oswal Genset Care",
+  "type": "service",
+  "description": "Diesel generator sales, rental, AMC maintenance and emergency repair services in Chennai and Tamil Nadu.",
+  "url": "https://www.oswalgensetcare.com/",
+  "contact": {
+    "telephone": "+91-74189-81555",
+    "email": "oswalgensetcare@gmail.com",
+    "address": "No. 13, 1st Street, Arulmurugan Nagar Extension, Thiruvalluvar Nagar, Keelkattalai, Chennai, Tamil Nadu 600117"
+  },
+  "services": [
+    "Diesel generator sales",
+    "Generator rental",
+    "Annual maintenance contracts",
+    "Emergency generator repair"
+  ],
+  "areaServed": [
+    "Chennai",
+    "Tamil Nadu"
+  ]
+}
