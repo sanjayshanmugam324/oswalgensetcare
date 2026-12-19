@@ -14,6 +14,7 @@ import {
   Fuel,
   Gauge,
   Home,
+  Mail,
   MapPin,
   MessageCircle,
   Menu,
@@ -28,13 +29,15 @@ import {
 
 const BUSINESS_PHONE = '917418981555'
 const BUSINESS_PHONE_DISPLAY = '+91 74189 81555'
+const BUSINESS_EMAIL = 'oswalgensetcare@gmail.com'
+const BUSINESS_ADDRESS = 'No. 13, 1st Street, Arulmurugan Nagar Extension, Thiruvalluvar Nagar, Keelkattalai, Chennai, Tamil Nadu 600117'
 
 const services = [
   {
     number: '01',
     slug: 'diesel-generator-sales',
     title: 'Diesel Generator Sales',
-    description: 'Gensets from 5 kVA to 2,250 kVA for home, commercial and industrial power needs.',
+    description: 'Choose diesel genset options from 5 kVA to 2,250 kVA for residential, commercial and industrial applications.',
     image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',
     tag: '5–2,250 kVA',
   },
@@ -42,7 +45,7 @@ const services = [
     number: '02',
     slug: 'generator-rentals',
     title: 'Generator Rentals',
-    description: 'Rental generator options for temporary power, project sites and backup requirements.',
+    description: 'Short-term and standby generator hire for events, construction work, outages and temporary site requirements.',
     image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
     tag: 'Flexible power',
   },
@@ -50,7 +53,7 @@ const services = [
     number: '03',
     slug: 'generator-amc-maintenance',
     title: 'AMC & Maintenance',
-    description: 'Annual Maintenance Contracts and planned servicing to help keep your genset ready.',
+    description: 'Scheduled inspections and maintenance plans designed to reduce avoidable breakdowns and downtime.',
     image: 'https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=900&q=80',
     tag: 'Planned care',
   },
@@ -58,7 +61,7 @@ const services = [
     number: '04',
     slug: 'emergency-generator-repairs',
     title: '24/7 Emergency Repairs',
-    description: 'Emergency generator repair support when your backup power needs attention.',
+    description: 'On-call assistance for starting problems, shutdowns, unstable output and other urgent faults.',
     image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',
     tag: 'Round-the-clock',
   },
@@ -69,8 +72,8 @@ const servicePages = [
     slug: 'diesel-generator-sales',
     icon: Fuel,
     title: 'Diesel Generator Sales',
-    description: 'Generator options from 5 kVA to 2,250 kVA, with brands including Cummins, Kirloskar, Ashok Leyland and Mahindra.',
-    headingLead: 'Professional',
+    description: 'Explore diesel generator options from 5 kVA to 2,250 kVA from established brands, subject to current availability.',
+    headingLead: 'Reliable',
     headingAccent: 'Diesel Generator Sales',
     headingTail: 'in Chennai',
   },
@@ -78,8 +81,8 @@ const servicePages = [
     slug: 'generator-rentals',
     icon: PlugZap,
     title: 'Generator Rentals',
-    description: 'Ask about temporary and standby diesel generator rentals. Share your required capacity, rental period and site location to check availability.',
-    headingLead: 'Professional',
+    description: 'Send your load requirement, hire period and delivery location to check suitable rental generator availability.',
+    headingLead: 'Flexible',
     headingAccent: 'Generator Rentals',
     headingTail: 'in Chennai',
   },
@@ -87,8 +90,8 @@ const servicePages = [
     slug: 'generator-amc-maintenance',
     icon: ShieldCheck,
     title: 'AMC & Maintenance',
-    description: 'Annual Maintenance Contracts and planned servicing to help keep your diesel generator ready for when you need it.',
-    headingLead: 'Generator',
+    description: 'Book routine inspections, fluid and filter checks, electrical testing and maintenance visits for your diesel generator.',
+    headingLead: 'Scheduled',
     headingAccent: 'AMC & Maintenance',
     headingTail: 'in Chennai',
   },
@@ -96,8 +99,8 @@ const servicePages = [
     slug: 'emergency-generator-repairs',
     icon: Wrench,
     title: '24/7 Emergency Repair',
-    description: 'Get in touch for 24/7 emergency generator repair support. Share the brand, kVA and fault symptoms for assistance.',
-    headingLead: 'Generator',
+    description: 'Report the brand, kVA rating and fault symptoms for 24/7 assistance with generator breakdown or service issues.',
+    headingLead: 'Round-the-clock',
     headingAccent: 'Repair & Maintenance Services',
     headingTail: 'in Chennai',
   },
@@ -109,8 +112,28 @@ const serviceMenuItems = servicePages.map((service) => ({
 }))
 
 const serviceAreas = [
-  { slug: 'keelkattalai', name: 'Keelkattalai' },
+  { slug: 'chennai', name: 'Chennai' },
+  { slug: 'coimbatore', name: 'Coimbatore' },
+  { slug: 'madurai', name: 'Madurai' },
+  { slug: 'tiruchirappalli', name: 'Tiruchirappalli' },
+  { slug: 'salem', name: 'Salem' },
+  { slug: 'tiruppur', name: 'Tiruppur' },
+  { slug: 'erode', name: 'Erode' },
+  { slug: 'vellore', name: 'Vellore' },
+  { slug: 'thanjavur', name: 'Thanjavur' },
+  { slug: 'dindigul', name: 'Dindigul' },
+  { slug: 'thoothukudi', name: 'Thoothukudi' },
+  { slug: 'tirunelveli', name: 'Tirunelveli' },
+  { slug: 'nagercoil', name: 'Nagercoil' },
+  { slug: 'hosur', name: 'Hosur' },
+  { slug: 'karur', name: 'Karur' },
+  { slug: 'tiruvannamalai', name: 'Tiruvannamalai' },
+  { slug: 'cuddalore', name: 'Cuddalore' },
+  { slug: 'villupuram', name: 'Villupuram' },
+  { slug: 'tiruvallur', name: 'Tiruvallur' },
+  { slug: 'chengalpattu', name: 'Chengalpattu' },
   { slug: 'kanchipuram', name: 'Kanchipuram' },
+  { slug: 'keelkattalai', name: 'Keelkattalai' },
   { slug: 'medavakkam', name: 'Medavakkam' },
   { slug: 'pallikaranai', name: 'Pallikaranai' },
   { slug: 'madipakkam', name: 'Madipakkam' },
@@ -157,9 +180,9 @@ const brandsIframeDocument = `<!doctype html>
   <main>
     <div class="heading">
       <div class="intro">
-        <p class="eyebrow">Multi-brand generator support</p>
-        <h1>Tell us what makes you run.</h1>
-        <p class="description">Share the nameplate details or a photo of your genset when you enquire. We’ll confirm whether we can help with your model.</p>
+        <p class="eyebrow">Generator brand enquiries</p>
+        <h1>Find support for your model.</h1>
+        <p class="description">Send the nameplate photograph or model details to check available sales, rental and servicing options.</p>
       </div>
       <div class="controls">
         <button type="button" aria-label="Scroll brands left" onclick="document.getElementById('brand-track').scrollBy({ left: -450, behavior: 'smooth' })">&larr;</button>
@@ -174,34 +197,34 @@ const brandsIframeDocument = `<!doctype html>
 </html>`
 
 const steps = [
-  ['01', 'Call or WhatsApp', 'Share the brand, kVA and symptoms. We give a first diagnosis over the phone.'],
-  ['02', 'On-site inspection', 'A technician reaches your site with diagnostic tools and common spares.'],
-  ['03', 'Clear quote', 'You approve the cost before we start. No hidden charges.'],
-  ['04', 'Repair & load test', 'We fix the fault, run a load test and hand over a service report.'],
+  ['01', 'Send the details', 'Tell us the generator make, kVA rating, location and current symptoms.'],
+  ['02', 'Arrange a visit', 'Choose a suitable time for an inspection and fault assessment at your site.'],
+  ['03', 'Approve the estimate', 'Review the proposed work and expected charges before repair begins.'],
+  ['04', 'Complete the service', 'The work is carried out and the generator is tested before final handover.'],
 ]
 
 const benefits = [
-  { icon: Wrench, title: 'Sales, rental & service', body: 'Generator solutions for purchase, temporary use and ongoing care.' },
-  { icon: Clock3, title: '24/7 emergency repairs', body: 'Round-the-clock support for urgent generator repair requirements.' },
-  { icon: Cog, title: 'Multiple generator brands', body: 'Options from Cummins, Kirloskar, Ashok Leyland, Mahindra and more.' },
-  { icon: ShieldCheck, title: 'AMC & after-sales care', body: 'Maintenance support to help keep your generator dependable.' },
-  { icon: BatteryCharging, title: '5–2,250 kVA range', body: 'Generator capacity options for a range of power requirements.' },
-  { icon: Gauge, title: 'Chennai & Kanchipuram', body: 'Serving customers from Keelkattalai and the Kanchipuram branch.' },
+  { icon: Wrench, title: 'Purchase, hire and care', body: 'One point of contact for genset supply, rental and after-sales support.' },
+  { icon: Clock3, title: 'Urgent service help', body: 'Call or WhatsApp for assistance with unexpected breakdown and shutdown issues.' },
+  { icon: Cog, title: 'Support for varied brands', body: 'Enquiries can cover Cummins, Kirloskar, Ashok Leyland, Mahindra and other models.' },
+  { icon: ShieldCheck, title: 'Planned maintenance', body: 'AMC visits can help organise recurring checks and maintenance tasks.' },
+  { icon: BatteryCharging, title: 'Broad capacity range', body: 'Options span 5 kVA to 2,250 kVA, based on application and availability.' },
+  { icon: Gauge, title: 'Local office support', body: 'Assistance is coordinated from Keelkattalai for Chennai and nearby locations.' },
 ]
 
 const repairItems = [
-  { icon: Cog, title: 'Engine & fuel systems', body: 'Troubleshoot starting, fuel delivery, smoke, overheating and engine performance.' },
-  { icon: PlugZap, title: 'Alternator & electrical', body: 'Investigate unstable output, winding issues, wiring faults and sensor readings.' },
-  { icon: Gauge, title: 'Controls & AVR', body: 'Service automatic transfer, control panels, voltage regulation and protection.' },
-  { icon: CircleHelp, title: 'Fault diagnosis', body: 'Trace unusual noise, low output, warning alarms or recurring shutdowns.' },
+  { icon: Cog, title: 'Engine and fuel checks', body: 'Assessment of starting faults, smoke, overheating, fuel flow and engine behaviour.' },
+  { icon: PlugZap, title: 'Alternator and wiring', body: 'Inspection of unstable voltage, loose connections, sensors and alternator-related faults.' },
+  { icon: Gauge, title: 'Control panel and AVR', body: 'Testing of monitoring panels, protection circuits, transfer controls and voltage regulation.' },
+  { icon: CircleHelp, title: 'Fault tracing', body: 'Step-by-step diagnosis of alarms, unusual sounds, shutdowns and repeated operating faults.' },
 ]
 
 const faqs = [
-  ['What generator capacities are available?', 'Oswal Genset Care supplies and rents generators from 5 kVA to 2,250 kVA. Share your load requirement and location to discuss suitable options.'],
-  ['Which generator brands can I enquire about?', 'You can enquire about Cummins, Kirloskar, Ashok Leyland, Mahindra and other available brands. Contact us with your capacity and application.'],
-  ['Do you provide generator rentals?', 'Yes. Contact us with your required capacity, rental period and site location to discuss availability and a quotation.'],
-  ['Can I get AMC and emergency repair support?', 'Oswal Genset Care offers AMC and maintenance support, as well as 24/7 emergency generator repairs. Call or WhatsApp for assistance.'],
-  ['Where are your locations?', 'The main office is in Keelkattalai, Chennai 600117, and there is a branch in Kanchipuram. Call to confirm service availability for your area.'],
+  ['What generator sizes can be requested?', 'We can discuss diesel generator requirements from 5 kVA to 2,250 kVA. The best size depends on connected load, starting load and usage pattern.'],
+  ['Can you assist with specific brands?', 'Enquiries can include Cummins, Kirloskar, Ashok Leyland, Mahindra and other supported brands. Availability and service scope should be confirmed before booking.'],
+  ['How do I enquire about a rental?', 'Share the required kVA, rental duration, delivery address and operating hours. Our team can check suitable options and provide a quotation.'],
+  ['Do you offer AMC and urgent repair help?', 'Yes. We arrange scheduled maintenance and on-call assistance for breakdown-related issues. Contact us with the generator details and location.'],
+  ['Where are your office located?', `Our office is at ${BUSINESS_ADDRESS}. Appointments are recommended for in-person consultations.`],
 ]
 
 function SectionHeading({ eyebrow, title, copy, light = false }) {
@@ -260,24 +283,43 @@ function App() {
   const routeSlug = window.location.pathname.replace(/^\/+|\/+$/g, '')
   const selectedService = servicePages.find((service) => service.slug === routeSlug)
   const selectedArea = serviceAreas.find((area) => area.slug === routeSlug)
+  const unknownRoute = routeSlug && !selectedService && !selectedArea
   const landingPage = selectedService || selectedArea
   const breadcrumbLabel = selectedService?.title || selectedArea?.name || null
   const heroDescription = selectedService
-    ? `Oswal Genset Care provides ${selectedService.description} Contact us to discuss your requirement and confirm availability in Chennai or Kanchipuram.`
+    ? `${selectedService.description} Contact Oswal Genset Care to discuss your site, capacity and preferred schedule.`
     : selectedArea
-      ? `Looking for generator sales, rental or service in ${selectedArea.name}? Oswal Genset Care offers generators from 5 kVA to 2,250 kVA, AMC and 24/7 repair support. Call to confirm current availability for your area.`
-      : 'Oswal Genset Care supplies, rents and maintains diesel generators from 5 kVA to 2,250 kVA. Serving homes, businesses and industries from Keelkattalai, Chennai and Kanchipuram.'
+      ? `Enquire about diesel generator sales, rental, AMC or repair in ${selectedArea.name}. Tell us the required kVA, equipment brand and fault details for a suitable response.`
+      : 'Oswal Genset Care is available in Chennai for diesel generator enquiries, rentals, annual maintenance and repair support. Share your capacity and location to discuss the next step.'
   const pageTitle = selectedService
-    ? `${selectedService.title} | Oswal Genset Care`
+    ? `${selectedService.title} in Chennai & Tamil Nadu | Oswal Genset Care`
     : selectedArea
-      ? `Generator services in ${selectedArea.name} | Oswal Genset Care`
-      : null
+      ? `Diesel Generator Sales, Rental & Repair in ${selectedArea.name}, Tamil Nadu | Oswal Genset Care`
+      : 'Diesel Generator Sales, Rental & Repair in Chennai & Tamil Nadu | Oswal Genset Care'
 
   useEffect(() => {
-    if (!pageTitle) return
+    const robotsMeta = document.querySelector('meta[name="robots"]')
+    if (unknownRoute) {
+      document.title = '404 - Page Not Found | Oswal Genset Care'
+      robotsMeta?.setAttribute('content', 'noindex, follow')
+      return
+    }
+    robotsMeta?.setAttribute('content', 'index, follow, max-image-preview:large')
     document.title = pageTitle
     document.querySelector('meta[name="description"]')?.setAttribute('content', heroDescription)
-  }, [heroDescription, pageTitle])
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', heroDescription)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `${window.location.origin}${window.location.pathname}`)
+
+    const locationKeyword = selectedArea?.name ? ` in ${selectedArea.name}, Tamil Nadu` : ' in Chennai and Tamil Nadu'
+    document.querySelector('meta[name="keywords"]')?.setAttribute(
+      'content',
+      `diesel generator sales${locationKeyword}, generator rental${locationKeyword}, generator repair${locationKeyword}, DG set repair${locationKeyword}, generator AMC${locationKeyword}, emergency generator service${locationKeyword}, generator maintenance${locationKeyword}, 24 hour generator repair${locationKeyword}, 5 kVA to 2250 kVA generators${locationKeyword}`,
+    )
+
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.setAttribute('href', `${window.location.origin}${window.location.pathname}`)
+  }, [heroDescription, pageTitle, selectedArea?.name, unknownRoute])
 
   function getPageSectionUrl(section) {
     return `#${section}`
@@ -322,6 +364,19 @@ function App() {
 
   return (
     <div className="overflow-hidden">
+      {unknownRoute && (
+        <div className="flex min-h-screen flex-col items-center justify-center bg-ink px-5 text-center text-white">
+          <p className="text-sm font-bold uppercase tracking-[.2em] text-ember">404 - Page not found</p>
+          <h1 className="mt-4 font-display text-4xl font-extrabold">We could not find that page.</h1>
+          <p className="mt-4 max-w-lg text-base leading-7 text-white/65">Return to the Oswal Genset Care homepage or call us for generator sales, rental, AMC and repair support.</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="/" className="rounded-lg bg-ember px-5 py-3 text-sm font-bold text-[#111315]">Visit homepage</a>
+            <a href={`tel:+${BUSINESS_PHONE}`} className="rounded-lg border border-white/20 px-5 py-3 text-sm font-bold">Call {BUSINESS_PHONE_DISPLAY}</a>
+          </div>
+        </div>
+      )}
+      {!unknownRoute && (
+      <>
       <div className="bg-ink text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs sm:px-8">
           <p className="flex items-center gap-2 text-white/75"><span className="h-1.5 w-1.5 rounded-full bg-ember" /> DG sales, rental & service · Chennai</p>
@@ -332,7 +387,7 @@ function App() {
       <header className="relative z-20 border-b border-slate-100 bg-white">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href={landingPage ? '/' : '#'} className="flex items-center gap-3" aria-label="Oswal Genset Care home">
-            <img src={oswalLogo} alt="Oswal Genset Care" className="h-12 w-40 rounded-md bg-white object-cover" />
+            <img src={oswalLogo} alt="Oswal Genset Care - diesel generator sales and service" width="160" height="48" fetchPriority="high" className="h-12 w-40 rounded-md bg-white object-cover" />
           </a>
           <nav ref={megaMenuRef} className="relative hidden items-center gap-2 text-xs font-semibold text-slate-600 xl:flex" onMouseLeave={() => setActiveMegaMenu(null)}>
             <a className="inline-flex items-center gap-2 rounded-lg bg-ember px-4 py-2.5 font-bold text-[#111315] transition hover:brightness-110" href={landingPage ? '/' : '#'}><Home size={15} /> Home</a>
@@ -404,23 +459,13 @@ function App() {
       </header>
 
       <main>
-        <nav aria-label="Breadcrumb" className="border-b border-white/10 bg-ink">
-          <ol className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-5 text-sm sm:px-8">
-            <li>
-              {breadcrumbLabel
-                ? <a href="/" className="text-white/70 transition hover:text-ember">Home</a>
-                : <span aria-current="page" className="font-semibold text-white/80">Home</span>}
-            </li>
-            {breadcrumbLabel && <>
-              <li aria-hidden="true" className="text-white/40">/</li>
-              <li aria-current="page" className="font-bold text-ember">{breadcrumbLabel}</li>
-            </>}
-          </ol>
-        </nav>
         <section className="hero-image relative isolate min-h-[710px] text-white lg:min-h-[690px]">
-          <div className="mx-auto grid min-h-[710px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:min-h-[690px] lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-8 lg:py-20 xl:grid-cols-[minmax(0,1fr)_560px] xl:gap-12">
-            <div className="max-w-2xl">
-              <div className="mb-7 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.15em] text-ember"><span className="h-px w-6 bg-ember" /> Oswal Genset Care · Chennai</div>
+          <div className="mx-auto grid min-h-[710px] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:min-h-[690px] lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-12 lg:py-20 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-16">
+            <div className="max-w-[760px]">
+              <div className="mb-8 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[.08em] text-ember">
+                <span className="h-1 w-8 bg-ember" />
+                ★ Generator sales, rental and service support
+              </div>
               <h1 className="font-display text-[42px] font-extrabold leading-[1.08] tracking-[-.055em] sm:text-6xl lg:text-[68px]">
                 {selectedService ? (
                   <>
@@ -430,40 +475,39 @@ function App() {
                   </>
                 ) : selectedArea ? (
                   <>
-                    Generator Sales, Rental & Service in <span className="text-ember">{selectedArea.name}</span>
+                    Generator Repair &amp;<br className="hidden sm:block" /> Maintenance Services in <span className="text-ember">{selectedArea.name}</span>
                   </>
                 ) : (
                   <>
-                    Diesel Gensets<br /><span className="text-ember">For Sale, Rent</span><br />& Service
+                    Generator Repair &amp;<br className="hidden sm:block" /> Maintenance Services in <span className="text-ember">Chennai</span>
                   </>
                 )}
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{heroDescription}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-3 rounded-lg bg-ember px-6 py-4 text-sm font-bold text-[#111315] transition hover:brightness-110"><Phone size={16} /> Call {BUSINESS_PHONE_DISPLAY}</a>
-                <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I would like to enquire about a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-4 text-sm font-bold text-white transition hover:bg-emerald-600"><MessageCircle size={16} /> WhatsApp us</a>
+              <p className="mt-7 max-w-[700px] text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
+                Get help with diesel generator repair, planned servicing and maintenance contracts for homes, offices and industrial sites. Share the generator make, capacity and operating condition so our team can discuss inspection, troubleshooting or AMC options.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex h-[56px] items-center gap-3 rounded-lg bg-ember px-6 text-sm font-extrabold text-[#111315] transition hover:brightness-110"><Phone size={17} /> Call {BUSINESS_PHONE_DISPLAY}</a>
+                <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello, I would like to enquire about generator repair and maintenance services.')}`} target="_blank" rel="noreferrer" className="inline-flex h-[56px] items-center gap-2 rounded-lg bg-emerald-500 px-6 text-sm font-extrabold text-white transition hover:bg-emerald-600"><MessageCircle size={17} /> WhatsApp Us</a>
               </div>
-              <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6 text-sm text-white/80">
-                <span className="flex items-center gap-2"><Check className="text-ember" size={17} /> 5–2,250 kVA</span>
-                <span className="flex items-center gap-2"><Check className="text-ember" size={17} /> AMC & 24/7 repairs</span>
-                <span className="flex items-center gap-2"><Check className="text-ember" size={17} /> Sales & rentals</span>
-              </div>
+              <p className="mt-10 text-base leading-7 text-white/75">
+                Keep your power requirements clear. <span className="font-extrabold text-ember">Our team can help with the next service step.</span>
+              </p>
             </div>
 
             <QuickEnquiryForm
               onSubmit={submitEnquiry}
               submitted={submitted}
-              defaultCity="Keelkattalai, Chennai 600117"
-              description="Share your requirements and our team will help with the next step."
+              defaultCity={selectedArea?.name || 'Chennai'}
+              description="Enter your location and generator requirement so the right support team can respond."
             />
           </div>
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 hidden h-10 bg-gradient-to-t from-black/10 to-transparent lg:block" />
         </section>
 
         <section id="services" className="scroll-mt-20 bg-cream py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
-              <SectionHeading eyebrow="Our core services" title="Generator sales, rentals & maintenance." copy="Explore diesel generators for purchase or rent, plus AMC and emergency repair support for your site." />
+              <SectionHeading eyebrow="Our core services" title="A practical range of generator solutions." copy="Discuss equipment purchase, temporary rental, preventive maintenance and fault repair for a single unit or commercial site." />
               <a href="#quick-enquiry" className="mb-1 inline-flex shrink-0 items-center gap-2 text-sm font-bold text-ink transition hover:text-ember">Discuss your requirements <MoveRight size={17} /></a>
             </div>
             <div className="mt-11 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -490,7 +534,7 @@ function App() {
             <div className="mb-12">
               <p className="mb-4 text-xs font-bold uppercase tracking-[.2em] text-ember">Easy service process</p>
               <h2 className="max-w-[950px] font-display text-4xl font-extrabold leading-tight tracking-[-.04em] sm:text-5xl lg:text-[54px]">How Our Generator Repair Service<br className="hidden sm:block" /> Works</h2>
-              <p className="mt-5 text-base leading-7 text-white/65 sm:text-lg">Four straightforward steps from initial enquiry to fully verified power backup.</p>
+              <p className="mt-5 text-base leading-7 text-white/65 sm:text-lg">A clear sequence from the first call to an inspected, approved and tested service outcome.</p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {steps.map(([number, title, body], index) => <article key={number} className="min-h-[270px] rounded-xl border border-white/10 bg-white/5 p-7 sm:p-8">
@@ -504,8 +548,8 @@ function App() {
 
         <section id="about" className="scroll-mt-20 bg-white py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
-            <div><SectionHeading eyebrow="Why choose Oswal" title="Your generator partner in Chennai." copy="Oswal Genset Care is a Chennai-based DG dealer, rental provider and maintenance company, headquartered in Keelkattalai with a branch in Kanchipuram." />
-              <div className="mt-8 rounded-xl bg-cream p-5"><div className="flex gap-3"><BadgeCheck className="mt-0.5 shrink-0 text-ember" size={22} /><div><h3 className="font-display font-bold">A complete genset lifecycle</h3><p className="mt-1 text-sm leading-6 text-muted">Sales, rental, AMC and emergency repair support from one local team.</p></div></div></div>
+            <div><SectionHeading eyebrow="Why choose Oswal" title="Local coordination for complete genset needs." copy="Oswal Genset Care provides generator sales, rental and maintenance enquiries through a Chennai office in Keelkattalai." />
+              <div className="mt-8 rounded-xl bg-cream p-5"><div className="flex gap-3"><BadgeCheck className="mt-0.5 shrink-0 text-ember" size={22} /><div><h3 className="font-display font-bold">One team, multiple requirements</h3><p className="mt-1 text-sm leading-6 text-muted">Discuss capacity selection, hire periods, routine care and repair work with the same contact point.</p></div></div></div>
             </div>
             <div className="grid gap-x-7 gap-y-8 sm:grid-cols-2">
               {benefits.map(({ icon: Icon, title, body }) => <article key={title} className="flex gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-blue"><Icon size={20} /></span><div><h3 className="font-display text-base font-extrabold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{body}</p></div></article>)}
@@ -551,7 +595,7 @@ function App() {
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-[.18em] text-ember">Customer feedback</p>
                 <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Have we helped with your generator?</h2>
-                <p className="mt-3 text-sm leading-6 text-muted">We value honest feedback from local customers. Find Oswal Genset Care on Google Maps to check the business listing or share your experience.</p>
+                  <p className="mt-3 text-sm leading-6 text-muted">Tell us how the enquiry or service was handled. You can also open our Google listing to review location details or leave your own feedback.</p>
               </div>
               <a href="https://www.google.com/maps/search/?api=1&query=Oswal+Genset+Care+Keelkattalai" target="_blank" rel="noreferrer" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-blue/50 px-5 py-3 text-sm font-bold text-brand-blue transition hover:bg-brand-blue hover:text-[#0b1b2b] lg:mt-0">Find us on Google Maps <ArrowUpRight size={16} /></a>
             </div>
@@ -560,7 +604,7 @@ function App() {
 
         <section id="faqs" className="scroll-mt-20 bg-cream py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-            <div><SectionHeading eyebrow="Good to know" title="Questions before you book?" copy="Helpful details about generator sales, rental, AMC and emergency repair." /><a href={`tel:+${BUSINESS_PHONE}`} className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-ember hover:text-white"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ember"><Phone size={18} /></span>Call {BUSINESS_PHONE_DISPLAY}</a></div>
+            <div><SectionHeading eyebrow="Good to know" title="Enquiry answers at a glance." copy="Use these points to prepare the details needed for a generator sale, hire or service request." /><a href={`tel:+${BUSINESS_PHONE}`} className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-ember hover:text-white"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ember"><Phone size={18} /></span>Call {BUSINESS_PHONE_DISPLAY}</a></div>
             <div className="divide-y divide-slate-200 border-y border-slate-200">
               {faqs.map(([question, answer], i) => <div key={question} className="py-5"><button className="flex w-full items-center justify-between gap-5 text-left" aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? -1 : i)}><span className="font-display text-base font-bold">{question}</span><ChevronDown size={18} className={`shrink-0 text-slate-500 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} /></button>{openFaq === i && <p className="max-w-2xl pt-3 pr-7 text-sm leading-7 text-muted">{answer}</p>}</div>)}
             </div>
@@ -569,31 +613,47 @@ function App() {
 
         <section id="areas" className="scroll-mt-20 bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-              <div>
-                <SectionHeading eyebrow="Our locations" title="Keelkattalai, Chennai & Kanchipuram." copy="Our main office is in Keelkattalai, Chennai 600117, with a branch in Kanchipuram. Call us to confirm product and service availability for your area." />
-                <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {serviceAreas.map((area) => <a key={area.slug} href={getAreaPageUrl(area.slug)} className="rounded-lg border border-slate-200 px-3 py-3 text-xs font-semibold text-slate-300 transition hover:border-brand-blue hover:text-brand-blue">{area.name}</a>)}
-                </div>
-              </div>
-              <div className="rounded-2xl bg-ink p-7 text-white sm:p-9"><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-blue">Call or WhatsApp</p><h3 className="mt-3 font-display text-2xl font-extrabold">{BUSINESS_PHONE_DISPLAY}</h3><p className="mt-3 max-w-lg text-sm leading-6 text-white/65">Contact Oswal Genset Care for diesel generator sales, rental, AMC, maintenance and emergency repairs.</p><div className="mt-6 flex flex-wrap gap-3"><a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-2 rounded-lg bg-ember px-4 py-3 text-sm font-bold text-[#111315]"><Phone size={15} /> Call now</a><a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I would like to enquire about your generator services.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-3 text-sm font-bold text-white"><MessageCircle size={15} /> WhatsApp</a></div></div>
+            <div className="max-w-3xl">
+              <p className="mb-4 text-xs font-extrabold uppercase tracking-[.2em] text-ember">Our Service Network</p>
+              <h2 className="font-display text-4xl font-extrabold leading-[1.12] tracking-[-.04em] text-white sm:text-5xl lg:text-[48px]">
+                Diesel Generator Services Across Tamil Nadu
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">
+                Browse the cities and neighbourhoods listed by Oswal Genset Care. Select a location to prepare a relevant generator enquiry or call for current availability.
+              </p>
+            </div>
+            <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              {serviceAreas.map((area) => (
+                <a
+                  key={area.slug}
+                  href={getAreaPageUrl(area.slug)}
+                  className="group flex min-h-[96px] items-center justify-center rounded-lg border border-slate-200 bg-[#13283d] px-4 text-center transition hover:-translate-y-0.5 hover:border-ember"
+                >
+                  <span>
+                    <span className={`block font-display text-lg font-extrabold ${area.slug === 'kolkata' ? 'text-ember' : 'text-white'} group-hover:text-ember`}>{area.name}</span>
+                    <span className="mt-2 block text-xs text-white/45">Generator repair services</span>
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-white py-16">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="grid gap-8 rounded-2xl bg-[#f7f3ef] p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
-              <div><p className="text-xs font-bold uppercase tracking-[.18em] text-ember">Need a genset?</p><h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Let’s discuss sales, rental or service.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Call or WhatsApp with your required capacity, application and location to get started.</p></div>
-              <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I would like to enquire about a generator for my requirement.')}`} target="_blank" rel="noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-ember px-5 text-sm font-bold text-[#111315] transition hover:brightness-110"><MessageCircle size={16} /> Book on WhatsApp</a>
+        <section className="hero-image relative isolate flex min-h-[390px] items-center justify-center py-16 text-center text-white">
+          <div className="mx-auto max-w-4xl px-5 sm:px-8">
+            <p className="mb-6 text-xs font-extrabold uppercase tracking-[.22em] text-ember sm:text-sm">Request Generator Service</p>
+            <span className="mx-auto mb-5 block h-1 w-12 bg-ember" />
+            <h2 className="font-display text-4xl font-extrabold leading-[1.12] tracking-[-.04em] sm:text-5xl">
+              Need Emergency Generator Repair<br className="hidden sm:block" /> or AMC?
+            </h2>
+            <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-white/75 sm:text-lg">
+              Connect directly with our engineering team for immediate troubleshooting assistance, planned maintenance, or written estimates.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a href={`tel:+${BUSINESS_PHONE}`} className="flex h-[56px] w-full items-center justify-center rounded-lg bg-ember px-7 text-sm font-extrabold text-[#111315] shadow-lg transition hover:brightness-110 sm:w-auto">Call Now: {BUSINESS_PHONE_DISPLAY}</a>
+              <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need emergency generator repair or AMC support.')}`} target="_blank" rel="noreferrer" className="flex h-[56px] w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-7 text-sm font-extrabold text-white transition hover:bg-emerald-600 sm:w-auto"><MessageCircle size={18} /> WhatsApp Us</a>
+              <a href="#services" className="flex h-[56px] w-full items-center justify-center rounded-lg border border-ember/70 bg-[#0b1b2b]/30 px-7 text-sm font-extrabold text-ember transition hover:border-ember hover:bg-ember hover:text-[#111315] sm:w-auto">View Generator Services</a>
             </div>
-          </div>
-        </section>
-
-        <section className="bg-ember py-14 text-white sm:py-16">
-          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-center">
-            <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#0b1b2b]">Oswal Genset Care · Chennai & Kanchipuram</p><h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-[-.04em] text-[#0b1b2b] sm:text-4xl">Sales, rental or repair support?</h2></div>
-            <div className="flex flex-wrap gap-3"><a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-3 rounded-lg bg-ink px-5 py-4 text-sm font-bold text-white transition hover:bg-black"><Phone size={16} /> Call now</a><a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-lg bg-emerald-500 px-5 py-4 text-sm font-bold text-white transition hover:bg-emerald-600"><MessageCircle size={16} /> WhatsApp</a></div>
           </div>
         </section>
       </main>
@@ -607,8 +667,11 @@ function App() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-x-10 gap-y-12 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
             <div>
-              <a href="/" className="inline-flex items-center" aria-label="Oswal Genset Care home"><img src={oswalLogo} alt="Oswal Genset Care" className="h-14 w-48 rounded-md bg-white object-cover" /></a>
-              <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Diesel generator sales, rentals, AMC and 24/7 repair support from Keelkattalai, Chennai, serving Kanchipuram and nearby areas.</p>
+              <a href="/" className="inline-flex items-center" aria-label="Oswal Genset Care home"><img src={oswalLogo} alt="Oswal Genset Care Chennai and Tamil Nadu" width="192" height="56" loading="lazy" className="h-14 w-48 rounded-md bg-white object-cover" /></a>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Diesel generator sales, rentals, AMC and 24/7 repair support for Chennai and nearby areas.</p>
+              <p className="mt-4 max-w-sm text-xs leading-6 text-white/55">{BUSINESS_ADDRESS}</p>
+              <a className="mt-3 flex items-center gap-2 text-sm text-white/75 transition hover:text-brand-blue" href={`mailto:${BUSINESS_EMAIL}`}><Mail size={15} /> {BUSINESS_EMAIL}</a>
+              <p className="mt-2 text-xs text-white/55">Key Contact: Manoharan B (CEO / Manager)</p>
               <a className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-ember transition hover:text-brand-blue" href="#about">Why Oswal Genset Care <ArrowRight size={15} /></a>
               <a className="mt-3 flex items-center gap-2 text-sm font-bold text-ember transition hover:text-brand-blue" href={`tel:+${BUSINESS_PHONE}`}><Phone size={15} /> 24/7 Helpline: {BUSINESS_PHONE_DISPLAY}</a>
             </div>
@@ -646,6 +709,8 @@ function App() {
           </div>
         </div>
       </footer>
+      </>
+      )}
     </div>
   )
 }

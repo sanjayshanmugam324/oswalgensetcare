@@ -34,12 +34,9 @@ textarea {
 
 .hero-image {
   background-image:
-    radial-gradient(ellipse at 82% 25%, rgba(244, 119, 33, .16), transparent 38%),
-    radial-gradient(ellipse at 15% 80%, rgba(36, 155, 209, .12), transparent 40%),
-    linear-gradient(90deg, rgba(7, 19, 33, .97) 0%, rgba(7, 19, 33, .86) 48%, rgba(7, 19, 33, .56) 100%),
-    linear-gradient(0deg, rgba(7, 19, 33, .72), transparent 35%),
-    url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2200&q=85');
-  background-position: center, center, center, center, center 43%;
+    radial-gradient(ellipse at 50% 20%, rgba(36, 155, 209, .10), transparent 42%),
+    linear-gradient(135deg, #071321 0%, #13283d 55%, #0b1b2b 100%);
+  background-position: center;
   background-size: cover;
 }
 
