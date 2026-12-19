@@ -128,22 +128,22 @@ const brandsIframeDocument = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #191b1e; color: #f4f4f5; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #0b1b2b; color: #f4f4f5; font-family: Arial, sans-serif; }
     main { padding: 40px 4vw 24px; }
     .heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
     .intro { max-width: 760px; }
-    .eyebrow { margin: 0 0 16px; color: #f97316; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 16px; color: #f47721; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.1; letter-spacing: -.04em; }
-    .description { margin: 18px 0 0; color: #a1a1aa; font-size: 17px; line-height: 1.7; }
+    .description { margin: 18px 0 0; color: #a9bacb; font-size: 17px; line-height: 1.7; }
     .controls { display: flex; flex: 0 0 auto; gap: 10px; padding-bottom: 4px; }
-    button { display: grid; width: 50px; height: 50px; place-items: center; border: 1px solid #34363a; border-radius: 50%; background: transparent; color: #a1a1aa; cursor: pointer; font-size: 22px; }
-    button:hover { border-color: #f97316; color: #f97316; }
+    button { display: grid; width: 50px; height: 50px; place-items: center; border: 1px solid #2a435b; border-radius: 50%; background: transparent; color: #a9bacb; cursor: pointer; font-size: 22px; }
+    button:hover { border-color: #249bd1; color: #249bd1; }
     .track { display: flex; gap: 16px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
     .track::-webkit-scrollbar { display: none; }
-    .card { display: flex; min-width: 220px; min-height: 162px; flex: 0 0 220px; flex-direction: column; justify-content: center; padding: 24px; border: 1px solid #34363a; border-radius: 16px; }
-    .number { color: #a1a1aa; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+    .card { display: flex; min-width: 220px; min-height: 162px; flex: 0 0 220px; flex-direction: column; justify-content: center; padding: 24px; border: 1px solid #2a435b; border-radius: 16px; }
+    .number { color: #249bd1; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
     .brand { margin-top: 16px; color: #fff; font-size: 17px; font-weight: 800; }
-    .caption { margin-top: 8px; color: #a1a1aa; font-size: 14px; }
+    .caption { margin-top: 8px; color: #a9bacb; font-size: 14px; }
     @media (max-width: 600px) {
       main { padding: 26px 18px 20px; }
       .heading { align-items: flex-start; margin-bottom: 22px; }
@@ -304,7 +304,8 @@ function App() {
 
   function submitEnquiry(event) {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const formData = new FormData(form)
     const message = [
       'Oswal Genset Care enquiry',
       `Name: ${formData.get('name')}`,
@@ -315,6 +316,8 @@ function App() {
     ].join('\n')
     setSubmitted(true)
     window.open(`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+    form.reset()
+    form.querySelector('[name="city"]').value = ''
   }
 
   return (
@@ -322,7 +325,7 @@ function App() {
       <div className="bg-ink text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs sm:px-8">
           <p className="flex items-center gap-2 text-white/75"><span className="h-1.5 w-1.5 rounded-full bg-ember" /> DG sales, rental & service · Chennai</p>
-          <a href={`tel:+${BUSINESS_PHONE}`} className="hidden items-center gap-2 font-semibold transition hover:text-ember sm:flex"><Phone size={13} /> {BUSINESS_PHONE_DISPLAY}</a>
+          <a href={`tel:+${BUSINESS_PHONE}`} className="hidden items-center gap-2 font-semibold transition hover:text-brand-blue sm:flex"><Phone size={13} /> {BUSINESS_PHONE_DISPLAY}</a>
         </div>
       </div>
 
@@ -344,15 +347,15 @@ function App() {
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowDown') setActiveMegaMenu('services')
                 }}
-                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${activeMegaMenu === 'services' ? 'border-ember bg-ember text-[#111315]' : 'border-slate-200 bg-[#191b1e] hover:border-ember/50 hover:text-white'}`}
+                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${activeMegaMenu === 'services' ? 'border-ember bg-ember text-[#111315]' : 'border-slate-200 bg-[#13283d] hover:border-brand-blue/60 hover:text-brand-blue'}`}
               >
                 <Cog size={15} /> Services {activeMegaMenu === 'services' ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
               </button>
               {activeMegaMenu === 'services' && <div id="services-mega-menu" role="menu" className="absolute left-0 top-full z-50 w-[min(90vw,540px)] pt-3">
-                <div className="rounded-2xl border border-ember/30 bg-[#101214] p-3 shadow-2xl">
-                  {serviceMenuItems.map(({ icon: Icon, title, description, href }) => <a key={title} role="menuitem" href={href} onClick={() => setActiveMegaMenu(null)} className="group flex gap-4 rounded-xl p-4 transition hover:bg-[#1b1d20]">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-ember/30 bg-[#242117] text-ember"><Icon size={20} /></span>
-                    <span><span className="block font-display text-sm font-extrabold text-white group-hover:text-ember">{title}</span><span className="mt-1 block text-xs leading-5 text-slate-400">{description}</span></span>
+                <div className="rounded-2xl border border-brand-blue/30 bg-[#0b1b2b] p-3 shadow-2xl">
+                  {serviceMenuItems.map(({ icon: Icon, title, description, href }) => <a key={title} role="menuitem" href={href} onClick={() => setActiveMegaMenu(null)} className="group flex gap-4 rounded-xl p-4 transition hover:bg-[#172f46]">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-brand-blue/30 bg-[#172f46] text-brand-blue"><Icon size={20} /></span>
+                    <span><span className="block font-display text-sm font-extrabold text-white group-hover:text-brand-blue">{title}</span><span className="mt-1 block text-xs leading-5 text-slate-400">{description}</span></span>
                   </a>)}
                 </div>
               </div>}
@@ -368,40 +371,40 @@ function App() {
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowDown') setActiveMegaMenu('areas')
                 }}
-                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${activeMegaMenu === 'areas' ? 'border-ember bg-ember text-[#111315]' : 'border-slate-200 bg-[#191b1e] hover:border-ember/50 hover:text-white'}`}
+                className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${activeMegaMenu === 'areas' ? 'border-ember bg-ember text-[#111315]' : 'border-slate-200 bg-[#13283d] hover:border-brand-blue/60 hover:text-brand-blue'}`}
               >
                 <MapPin size={15} /> Service area {activeMegaMenu === 'areas' ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
               </button>
               {activeMegaMenu === 'areas' && <div id="service-area-mega-menu" role="menu" className="absolute left-1/2 top-full z-50 w-[min(92vw,980px)] -translate-x-1/2 pt-3">
-                <div className="rounded-2xl border border-ember/30 bg-[#101214] p-5 shadow-2xl sm:p-7">
+                <div className="rounded-2xl border border-brand-blue/30 bg-[#0b1b2b] p-5 shadow-2xl sm:p-7">
                   <p className="border-b border-slate-200 pb-4 text-xs font-extrabold uppercase tracking-[.15em] text-ember">Keelkattalai & Kanchipuram service locations</p>
                   <div className="grid gap-2 border-b border-slate-200 py-5 sm:grid-cols-2 lg:grid-cols-4">
-                    {serviceAreas.map((area) => <a key={area.slug} role="menuitem" href={getAreaPageUrl(area.slug)} onClick={() => setActiveMegaMenu(null)} className="flex items-center gap-3 rounded-lg bg-[#191b1e] px-4 py-3 text-sm font-bold text-slate-300 transition hover:bg-[#242117] hover:text-ember"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#242117] text-ember"><MapPin size={14} /></span>{area.name}</a>)}
+                    {serviceAreas.map((area) => <a key={area.slug} role="menuitem" href={getAreaPageUrl(area.slug)} onClick={() => setActiveMegaMenu(null)} className="flex items-center gap-3 rounded-lg bg-[#13283d] px-4 py-3 text-sm font-bold text-slate-300 transition hover:bg-[#172f46] hover:text-brand-blue"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#172f46] text-brand-blue"><MapPin size={14} /></span>{area.name}</a>)}
                   </div>
-                  <a role="menuitem" href={getPageSectionUrl('areas')} onClick={() => setActiveMegaMenu(null)} className="flex items-center justify-end gap-2 pt-4 text-sm font-bold text-ember hover:text-white">Ask about service availability <ArrowRight size={16} /></a>
+                  <a role="menuitem" href={getPageSectionUrl('areas')} onClick={() => setActiveMegaMenu(null)} className="flex items-center justify-end gap-2 pt-4 text-sm font-bold text-ember hover:text-brand-blue">Ask about service availability <ArrowRight size={16} /></a>
                 </div>
               </div>}
             </div>
-            <a className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-[#191b1e] px-4 py-2.5 transition hover:border-ember/50 hover:text-white" href={getPageSectionUrl('about')}><Star size={15} /> Why Oswal</a>
-            <a className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-[#191b1e] px-4 py-2.5 transition hover:border-ember/50 hover:text-white" href={getPageSectionUrl('faqs')}>FAQs</a>
+            <a className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-[#13283d] px-4 py-2.5 transition hover:border-brand-blue/60 hover:text-brand-blue" href={getPageSectionUrl('about')}><Star size={15} /> Why Oswal</a>
+            <a className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-[#13283d] px-4 py-2.5 transition hover:border-brand-blue/60 hover:text-brand-blue" href={getPageSectionUrl('faqs')}>FAQs</a>
           </nav>
-          <a href={`tel:+${BUSINESS_PHONE}`} className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-[#191b1e] px-4 py-3 text-sm font-bold text-white transition hover:border-ember/50 xl:flex"><Phone size={15} /> Call</a>
+          <a href={`tel:+${BUSINESS_PHONE}`} className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-[#13283d] px-4 py-3 text-sm font-bold text-white transition hover:border-brand-blue/60 hover:text-brand-blue xl:flex"><Phone size={15} /> Call</a>
           <a href="#quick-enquiry" className="hidden items-center gap-2 rounded-lg bg-ember px-5 py-3 text-sm font-bold text-[#111315] transition hover:brightness-110 sm:flex">Book service <ArrowUpRight size={16} /></a>
           <button className="rounded-lg border border-slate-200 p-2 xl:hidden" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
         </div>
         {menuOpen && <nav className="absolute left-0 right-0 top-full max-h-[80vh] overflow-y-auto border-t border-slate-100 bg-white px-5 py-4 shadow-lg xl:hidden">
-          <a href={getPageSectionUrl('services')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-slate-50">All services</a>
-          <details className="rounded-lg px-3 py-2"><summary className="cursor-pointer py-2 text-sm font-semibold">Services</summary><div className="grid gap-1 pl-3">{serviceMenuItems.map(({ title, href }) => <a key={title} href={href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">{title}</a>)}</div></details>
-          <a href={getPageSectionUrl('process')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-slate-50">How it works</a>
-          <a href={getPageSectionUrl('about')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-slate-50">Why Oswal</a>
-          <details className="rounded-lg px-3 py-2"><summary className="cursor-pointer py-2 text-sm font-semibold">Service areas</summary><div className="grid gap-1 pl-3">{serviceAreas.map((area) => <a key={area.slug} href={getAreaPageUrl(area.slug)} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">{area.name}</a>)}</div></details>
-          <a href={getPageSectionUrl('faqs')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-slate-50">FAQs</a>
+          <a href={getPageSectionUrl('services')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-[#172f46]">All services</a>
+          <details className="rounded-lg px-3 py-2"><summary className="cursor-pointer py-2 text-sm font-semibold">Services</summary><div className="grid gap-1 pl-3">{serviceMenuItems.map(({ title, href }) => <a key={title} href={href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-[#172f46] hover:text-brand-blue">{title}</a>)}</div></details>
+          <a href={getPageSectionUrl('process')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-[#172f46]">How it works</a>
+          <a href={getPageSectionUrl('about')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-[#172f46]">Why Oswal</a>
+          <details className="rounded-lg px-3 py-2"><summary className="cursor-pointer py-2 text-sm font-semibold">Service areas</summary><div className="grid gap-1 pl-3">{serviceAreas.map((area) => <a key={area.slug} href={getAreaPageUrl(area.slug)} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-[#172f46] hover:text-brand-blue">{area.name}</a>)}</div></details>
+          <a href={getPageSectionUrl('faqs')} onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-[#172f46]">FAQs</a>
           <a href="#quick-enquiry" onClick={() => setMenuOpen(false)} className="mt-1 block rounded-lg bg-ember px-3 py-3 text-center text-sm font-bold text-[#111315]">Book service</a>
         </nav>}
       </header>
 
       <main>
-        <nav aria-label="Breadcrumb" className="border-b border-white/10 bg-[#090a0b]">
+        <nav aria-label="Breadcrumb" className="border-b border-white/10 bg-ink">
           <ol className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-5 text-sm sm:px-8">
             <li>
               {breadcrumbLabel
@@ -465,14 +468,14 @@ function App() {
             </div>
             <div className="mt-11 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {services.map((service) => <article key={service.number} className="service-card group flex flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-card">
-                <div className="relative h-48 overflow-hidden bg-slate-200"><div className="service-image absolute inset-0" style={{ backgroundImage: `linear-gradient(0deg, rgba(16,27,43,.48), transparent 70%), url("${service.image}")` }} /><span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-ink">{service.tag}</span></div>
-                <div className="flex flex-1 flex-col p-5"><div className="mb-3 text-xs font-bold tracking-widest text-ember">{service.number}</div><h3 className="font-display text-lg font-extrabold tracking-tight"><a href={getServicePageUrl(service.slug)} className="transition hover:text-ember">{service.title}</a></h3><p className="mt-2 min-h-[68px] flex-1 text-sm leading-6 text-muted">{service.description}</p><a href={getServicePageUrl(service.slug)} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-ember">Learn more <ArrowRight size={15} /></a><a href={getServiceWhatsappUrl(service.title)} target="_blank" rel="noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ember px-3 py-3 text-sm font-bold text-[#111315] transition hover:brightness-110"><MessageCircle size={16} /> Book Now (WhatsApp) <ArrowRight size={15} /></a></div>
+                <div className="relative h-48 overflow-hidden bg-slate-200"><div className="service-image absolute inset-0" style={{ backgroundImage: `linear-gradient(0deg, rgba(11,27,43,.58), transparent 70%), url("${service.image}")` }} /><span className="absolute left-4 top-4 rounded-full bg-brand-blue px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0b1b2b]">{service.tag}</span></div>
+                <div className="flex flex-1 flex-col p-5"><div className="mb-3 text-xs font-bold tracking-widest text-brand-blue">{service.number}</div><h3 className="font-display text-lg font-extrabold tracking-tight"><a href={getServicePageUrl(service.slug)} className="transition hover:text-brand-blue">{service.title}</a></h3><p className="mt-2 min-h-[68px] flex-1 text-sm leading-6 text-muted">{service.description}</p><a href={getServicePageUrl(service.slug)} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-ember">Learn more <ArrowRight size={15} /></a><a href={getServiceWhatsappUrl(service.title)} target="_blank" rel="noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ember px-3 py-3 text-sm font-bold text-[#111315] transition hover:brightness-110"><MessageCircle size={16} /> Book Now (WhatsApp) <ArrowRight size={15} /></a></div>
               </article>)}
             </div>
           </div>
         </section>
 
-        <section className="overflow-hidden bg-[#191b1e]">
+        <section className="overflow-hidden bg-[#0b1b2b]">
           <iframe
             title="Oswal Genset Care generator brands"
             srcDoc={brandsIframeDocument}
@@ -490,8 +493,8 @@ function App() {
               <p className="mt-5 text-base leading-7 text-white/65 sm:text-lg">Four straightforward steps from initial enquiry to fully verified power backup.</p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {steps.map(([number, title, body]) => <article key={number} className="min-h-[270px] rounded-xl border border-white/10 bg-white/5 p-7 sm:p-8">
-                <span className="inline-flex h-12 min-w-14 items-center justify-center rounded-lg bg-ember px-3 font-display text-xl font-extrabold text-[#111315] shadow-[0_8px_24px_rgba(229,183,47,.2)]">{number}</span>
+              {steps.map(([number, title, body], index) => <article key={number} className="min-h-[270px] rounded-xl border border-white/10 bg-white/5 p-7 sm:p-8">
+                <span className={`inline-flex h-12 min-w-14 items-center justify-center rounded-lg px-3 font-display text-xl font-extrabold text-[#0b1b2b] shadow-lg ${index % 2 === 0 ? 'bg-ember shadow-orange-500/20' : 'bg-brand-blue shadow-sky-500/20'}`}>{number}</span>
                 <h3 className="mt-7 font-display text-xl font-extrabold">{title}</h3>
                 <p className="mt-4 max-w-xs text-base leading-7 text-white/65">{body}</p>
               </article>)}
@@ -505,7 +508,7 @@ function App() {
               <div className="mt-8 rounded-xl bg-cream p-5"><div className="flex gap-3"><BadgeCheck className="mt-0.5 shrink-0 text-ember" size={22} /><div><h3 className="font-display font-bold">A complete genset lifecycle</h3><p className="mt-1 text-sm leading-6 text-muted">Sales, rental, AMC and emergency repair support from one local team.</p></div></div></div>
             </div>
             <div className="grid gap-x-7 gap-y-8 sm:grid-cols-2">
-              {benefits.map(({ icon: Icon, title, body }) => <article key={title} className="flex gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-ember"><Icon size={20} /></span><div><h3 className="font-display text-base font-extrabold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{body}</p></div></article>)}
+              {benefits.map(({ icon: Icon, title, body }) => <article key={title} className="flex gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-blue"><Icon size={20} /></span><div><h3 className="font-display text-base font-extrabold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{body}</p></div></article>)}
             </div>
           </div>
         </section>
@@ -537,20 +540,20 @@ function App() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionHeading eyebrow="Maintenance & repairs" title="Support to keep your genset running." copy="Ask about scheduled AMC service or 24/7 emergency repairs for your diesel generator." /><a href="#quick-enquiry" className="inline-flex items-center gap-2 text-sm font-bold text-ink hover:text-ember">Request service support <ArrowRight size={16} /></a></div>
             <div className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {repairItems.map(({ icon: Icon, title, body }, i) => <article key={title} className="rounded-xl border border-slate-200 bg-white p-6"><div className="flex items-center justify-between"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-ink text-ember"><Icon size={20} /></span><span className="text-xs font-bold tracking-widest text-slate-300">0{i + 1}</span></div><h3 className="mt-6 font-display text-lg font-extrabold">{title}</h3><p className="mt-2 min-h-[72px] text-sm leading-6 text-muted">{body}</p><a href="#quick-enquiry" className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-ember">Request an assessment <ArrowRight size={14} /></a></article>)}
+              {repairItems.map(({ icon: Icon, title, body }, i) => <article key={title} className="rounded-xl border border-slate-200 bg-white p-6"><div className="flex items-center justify-between"><span className="flex h-11 w-11 items-center justify-center rounded-lg bg-ink text-brand-blue"><Icon size={20} /></span><span className="text-xs font-bold tracking-widest text-slate-300">0{i + 1}</span></div><h3 className="mt-6 font-display text-lg font-extrabold">{title}</h3><p className="mt-2 min-h-[72px] text-sm leading-6 text-muted">{body}</p><a href="#quick-enquiry" className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-ember">Request an assessment <ArrowRight size={14} /></a></article>)}
             </div>
           </div>
         </section>
 
         <section className="bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="rounded-2xl border border-slate-200 bg-[#1b1d20] p-7 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-12">
+            <div className="rounded-2xl border border-slate-200 bg-[#13283d] p-7 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-12">
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-[.18em] text-ember">Customer feedback</p>
                 <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Have we helped with your generator?</h2>
                 <p className="mt-3 text-sm leading-6 text-muted">We value honest feedback from local customers. Find Oswal Genset Care on Google Maps to check the business listing or share your experience.</p>
               </div>
-              <a href="https://www.google.com/maps/search/?api=1&query=Oswal+Genset+Care+Keelkattalai" target="_blank" rel="noreferrer" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-lg border border-ember/50 px-5 py-3 text-sm font-bold text-ember transition hover:bg-ember hover:text-[#111315] lg:mt-0">Find us on Google Maps <ArrowUpRight size={16} /></a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Oswal+Genset+Care+Keelkattalai" target="_blank" rel="noreferrer" className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-blue/50 px-5 py-3 text-sm font-bold text-brand-blue transition hover:bg-brand-blue hover:text-[#0b1b2b] lg:mt-0">Find us on Google Maps <ArrowUpRight size={16} /></a>
             </div>
           </div>
         </section>
@@ -570,10 +573,10 @@ function App() {
               <div>
                 <SectionHeading eyebrow="Our locations" title="Keelkattalai, Chennai & Kanchipuram." copy="Our main office is in Keelkattalai, Chennai 600117, with a branch in Kanchipuram. Call us to confirm product and service availability for your area." />
                 <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {serviceAreas.map((area) => <a key={area.slug} href={getAreaPageUrl(area.slug)} className="rounded-lg border border-slate-200 px-3 py-3 text-xs font-semibold text-slate-300 transition hover:border-ember hover:text-ember">{area.name}</a>)}
+                  {serviceAreas.map((area) => <a key={area.slug} href={getAreaPageUrl(area.slug)} className="rounded-lg border border-slate-200 px-3 py-3 text-xs font-semibold text-slate-300 transition hover:border-brand-blue hover:text-brand-blue">{area.name}</a>)}
                 </div>
               </div>
-              <div className="rounded-2xl bg-ink p-7 text-white sm:p-9"><p className="text-xs font-bold uppercase tracking-[.18em] text-ember">Call or WhatsApp</p><h3 className="mt-3 font-display text-2xl font-extrabold">{BUSINESS_PHONE_DISPLAY}</h3><p className="mt-3 max-w-lg text-sm leading-6 text-white/65">Contact Oswal Genset Care for diesel generator sales, rental, AMC, maintenance and emergency repairs.</p><div className="mt-6 flex flex-wrap gap-3"><a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-2 rounded-lg bg-ember px-4 py-3 text-sm font-bold text-[#111315]"><Phone size={15} /> Call now</a><a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I would like to enquire about your generator services.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-3 text-sm font-bold text-white"><MessageCircle size={15} /> WhatsApp</a></div></div>
+              <div className="rounded-2xl bg-ink p-7 text-white sm:p-9"><p className="text-xs font-bold uppercase tracking-[.18em] text-brand-blue">Call or WhatsApp</p><h3 className="mt-3 font-display text-2xl font-extrabold">{BUSINESS_PHONE_DISPLAY}</h3><p className="mt-3 max-w-lg text-sm leading-6 text-white/65">Contact Oswal Genset Care for diesel generator sales, rental, AMC, maintenance and emergency repairs.</p><div className="mt-6 flex flex-wrap gap-3"><a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-2 rounded-lg bg-ember px-4 py-3 text-sm font-bold text-[#111315]"><Phone size={15} /> Call now</a><a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I would like to enquire about your generator services.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-3 text-sm font-bold text-white"><MessageCircle size={15} /> WhatsApp</a></div></div>
             </div>
           </div>
         </section>
@@ -589,7 +592,7 @@ function App() {
 
         <section className="bg-ember py-14 text-white sm:py-16">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-center">
-            <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#58470f]">Oswal Genset Care · Chennai & Kanchipuram</p><h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-[-.04em] text-[#111315] sm:text-4xl">Sales, rental or repair support?</h2></div>
+            <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#0b1b2b]">Oswal Genset Care · Chennai & Kanchipuram</p><h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-[-.04em] text-[#0b1b2b] sm:text-4xl">Sales, rental or repair support?</h2></div>
             <div className="flex flex-wrap gap-3"><a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-3 rounded-lg bg-ink px-5 py-4 text-sm font-bold text-white transition hover:bg-black"><Phone size={16} /> Call now</a><a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-lg bg-emerald-500 px-5 py-4 text-sm font-bold text-white transition hover:bg-emerald-600"><MessageCircle size={16} /> WhatsApp</a></div>
           </div>
         </section>
@@ -600,14 +603,47 @@ function App() {
         <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-white shadow-xl transition hover:bg-emerald-600" aria-label="WhatsApp Oswal Genset Care"><MessageCircle size={16} /> WhatsApp</a>
       </div>
 
-      <footer className="bg-ink py-12 text-white">
+      <footer className="bg-ink py-14 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-[1.3fr_.7fr_.7fr]">
-            <div><a href="#" className="inline-flex items-center" aria-label="Oswal Genset Care home"><img src={oswalLogo} alt="Oswal Genset Care" className="h-14 w-48 rounded-md bg-white object-cover" /></a><p className="mt-4 max-w-sm text-sm leading-6 text-white/55">Diesel generator sales, rentals, AMC and 24/7 repair support from Keelkattalai, Chennai and Kanchipuram.</p></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white/45">Explore</h3><div className="mt-4 grid gap-3 text-sm text-white/75"><a className="hover:text-ember" href="#services">Our services</a><a className="hover:text-ember" href="#process">How it works</a><a className="hover:text-ember" href="#about">About Oswal</a><a className="hover:text-ember" href="#areas">Nearby areas</a></div></div>
-            <div><h3 className="text-xs font-bold uppercase tracking-widest text-white/45">Get in touch</h3><div className="mt-4 grid gap-3 text-sm text-white/75"><a className="hover:text-ember" href={`tel:+${BUSINESS_PHONE}`}>Call {BUSINESS_PHONE_DISPLAY}</a><a className="hover:text-ember" href={`https://wa.me/${BUSINESS_PHONE}`} target="_blank" rel="noreferrer">WhatsApp us</a><a className="hover:text-ember" href="mailto:oswalgensetcare@gmail.com">oswalgensetcare@gmail.com</a><a className="hover:text-ember" href="https://www.oswalgensetcare.in/" target="_blank" rel="noreferrer">Official website</a></div></div>
+          <div className="grid gap-x-10 gap-y-12 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+            <div>
+              <a href="/" className="inline-flex items-center" aria-label="Oswal Genset Care home"><img src={oswalLogo} alt="Oswal Genset Care" className="h-14 w-48 rounded-md bg-white object-cover" /></a>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Diesel generator sales, rentals, AMC and 24/7 repair support from Keelkattalai, Chennai, serving Kanchipuram and nearby areas.</p>
+              <a className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-ember transition hover:text-brand-blue" href="#about">Why Oswal Genset Care <ArrowRight size={15} /></a>
+              <a className="mt-3 flex items-center gap-2 text-sm font-bold text-ember transition hover:text-brand-blue" href={`tel:+${BUSINESS_PHONE}`}><Phone size={15} /> 24/7 Helpline: {BUSINESS_PHONE_DISPLAY}</a>
+            </div>
+            <div>
+              <h3 className="font-display text-base font-extrabold text-ember">Generator Services</h3>
+              <div className="mt-5 grid gap-3 text-sm text-white/75">
+                {serviceMenuItems.slice(0, 2).map(({ title, href }) => <a key={title} className="transition hover:text-brand-blue" href={href}>{title}</a>)}
+              </div>
+              <a className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-ember transition hover:text-brand-blue" href="#services">View all services <ArrowRight size={15} /></a>
+            </div>
+            <div>
+              <h3 className="font-display text-base font-extrabold text-ember">Maintenance & Support</h3>
+              <div className="mt-5 grid gap-3 text-sm text-white/75">
+                {serviceMenuItems.slice(2).map(({ title, href }) => <a key={title} className="transition hover:text-brand-blue" href={href}>{title}</a>)}
+                <a className="transition hover:text-brand-blue" href="#process">How it works</a>
+                <a className="transition hover:text-brand-blue" href="#faqs">FAQs</a>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-display text-base font-extrabold text-ember">Service Areas</h3>
+              <div className="mt-5 grid gap-3 text-sm text-white/75">
+                {serviceAreas.slice(0, 4).map((area) => <a key={area.slug} className="transition hover:text-brand-blue" href={getAreaPageUrl(area.slug)}>{area.name}</a>)}
+              </div>
+              <a className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-ember transition hover:text-brand-blue" href="#areas">View all service areas <ArrowRight size={15} /></a>
+            </div>
           </div>
-          <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-white/40 sm:flex-row"><span>© {new Date().getFullYear()} Oswal Genset Care.</span><span>Service availability depends on location and equipment.</span></div>
+          <div className="flex flex-col justify-between gap-4 pt-6 text-xs text-white/45 sm:flex-row sm:items-center">
+            <span>© {new Date().getFullYear()} Oswal Genset Care. All rights reserved.</span>
+            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
+              <a className="transition hover:text-brand-blue" href="#about">About Us</a>
+              <a className="transition hover:text-brand-blue" href="#quick-enquiry">Contact Us</a>
+              <a className="transition hover:text-brand-blue" href="#faqs">FAQs</a>
+              <a className="transition hover:text-brand-blue" href="#areas">Service Areas</a>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>

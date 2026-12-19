@@ -4,10 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#111315',
-        muted: '#a1a1aa',
-        ember: '#e5b72f',
-        cream: '#141618',
+        ink: '#071321',
+        muted: '#a9bacb',
+        ember: '#f47721',
+        cream: '#0d2033',
+        brand: {
+          blue: '#249bd1',
+        },
       },
       fontFamily: {
         sans: ['DM Sans', 'sans-serif'],

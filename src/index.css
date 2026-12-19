@@ -5,7 +5,7 @@
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #f4f4f5;
-  background: #101113;
+  background: #0b1725;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -17,7 +17,7 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: #101113;
+  background: #0b1725;
 }
 
 button,
@@ -28,34 +28,35 @@ textarea {
 }
 
 ::selection {
-  color: #111315;
-  background: #e5b72f;
+  color: #0b1b2b;
+  background: #f47721;
 }
 
 .hero-image {
   background-image:
-    radial-gradient(ellipse at 82% 25%, rgba(229, 183, 47, .12), transparent 38%),
-    linear-gradient(90deg, rgba(13, 14, 15, .97) 0%, rgba(13, 14, 15, .86) 48%, rgba(13, 14, 15, .56) 100%),
-    linear-gradient(0deg, rgba(13, 14, 15, .72), transparent 35%),
+    radial-gradient(ellipse at 82% 25%, rgba(244, 119, 33, .16), transparent 38%),
+    radial-gradient(ellipse at 15% 80%, rgba(36, 155, 209, .12), transparent 40%),
+    linear-gradient(90deg, rgba(7, 19, 33, .97) 0%, rgba(7, 19, 33, .86) 48%, rgba(7, 19, 33, .56) 100%),
+    linear-gradient(0deg, rgba(7, 19, 33, .72), transparent 35%),
     url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=2200&q=85');
-  background-position: center, center, center, center 43%;
+  background-position: center, center, center, center, center 43%;
   background-size: cover;
 }
 
 .bg-white {
-  background-color: #191b1e !important;
+  background-color: #13283d !important;
 }
 
 .bg-cream {
-  background-color: #111315 !important;
+  background-color: #0d2033 !important;
 }
 
 .bg-ink {
-  background-color: #090a0b !important;
+  background-color: #071321 !important;
 }
 
 .bg-orange-50 {
-  background-color: #292518 !important;
+  background-color: #172f46 !important;
 }
 
 .text-ink {
@@ -63,34 +64,34 @@ textarea {
 }
 
 .text-muted {
-  color: #a1a1aa !important;
+  color: #a9bacb !important;
 }
 
 .text-slate-600,
 .text-slate-500,
 .text-slate-400 {
-  color: #a1a1aa !important;
+  color: #a9bacb !important;
 }
 
 .text-slate-300 {
-  color: #64666b !important;
+  color: #91a8bd !important;
 }
 
 .border-slate-100,
 .border-slate-200 {
-  border-color: #303236 !important;
+  border-color: #2a435b !important;
 }
 
 input,
 select,
 textarea {
-  background-color: #101113;
+  background-color: #0b1b2b;
   color: #f4f4f5;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #777a80;
+  color: #8ca2b7;
 }
 
 .service-image {
@@ -112,7 +113,7 @@ textarea::placeholder {
 }
 
 .bg-\[\#f7f3ef\] {
-  background-color: #1b1d20 !important;
+  background-color: #172f46 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
