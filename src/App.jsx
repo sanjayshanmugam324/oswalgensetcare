@@ -105,7 +105,7 @@ const servicePages = [
     title: '24/7 Emergency Repair',
     description: 'Report the brand, kVA rating and fault symptoms for 24/7 assistance with generator breakdown or service issues.',
     headingLead: 'Round-the-clock',
-    headingAccent: 'Repair & Maintenance Services',
+    headingAccent: 'Repair & Services Maintenance ',
     headingTail: 'in Chennai',
   },
 ]
@@ -115,7 +115,7 @@ const serviceMenuItems = [
   {
     icon: Wrench,
     slug: 'emergency-generator-repairs',
-    title: 'Repair & Services',
+    title: 'Generator Repair & Services',
     description: 'Inspection, troubleshooting and maintenance support for generator faults, shutdowns and unstable output.',
   },
   ...servicePages.slice(1),
