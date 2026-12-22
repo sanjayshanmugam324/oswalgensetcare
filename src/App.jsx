@@ -25,6 +25,7 @@ import {
   MoveRight,
   Phone,
   PlugZap,
+  Share2,
   ShieldCheck,
   Star,
   Wrench,
@@ -35,6 +36,51 @@ const BUSINESS_PHONE = '917418981555'
 const BUSINESS_PHONE_DISPLAY = '+91 74189 81555'
 const BUSINESS_EMAIL = 'oswalgensetcare@gmail.com'
 const BUSINESS_ADDRESS = 'No. 13, 1st Street, Arulmurugan Nagar Extension, Thiruvalluvar Nagar, Keelkattalai, Chennai, Tamil Nadu 600117'
+
+const socialProfiles = [
+  {
+    title: 'Facebook',
+    href: 'https://www.facebook.com/p/oswal-genset-care-61575892766442/',
+    color: 'bg-[#1877f2]',
+    icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7V10H6.7v3h2.9v8h3.9Z" /></svg>,
+  },
+  {
+    title: 'Instagram',
+    href: 'https://www.instagram.com/oswalgensetcareogc',
+    color: 'bg-gradient-to-br from-purple-600 via-pink-600 to-orange-400',
+    icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" /></svg>,
+  },
+  {
+    title: 'X',
+    href: 'https://x.com/CareOswal11855',
+    color: 'bg-black',
+    icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" /></svg>,
+  },
+  {
+    title: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/oswalgensetcare/',
+    color: 'bg-[#0a66c2]',
+    icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.06 18.34H5.1V9.1h2.96v9.24ZM6.58 7.84a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm11.76 10.5h-2.95v-4.5c0-1.07-.02-2.45-1.5-2.45-1.5 0-1.73 1.17-1.73 2.37v4.58H9.2V9.1h2.83v1.26h.04c.39-.73 1.36-1.5 2.8-1.5 3 0 3.57 1.97 3.57 4.53v4.95Z" /></svg>,
+  },
+  {
+    title: 'YouTube',
+    href: 'https://www.youtube.com/@oswalgensetcare-dm3wz',
+    color: 'bg-[#ff0033]',
+    icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg>,
+  },
+]
+
+function SocialLinks({ className }) {
+  return (
+    <nav aria-label="Social media" className={className}>
+      {socialProfiles.map(({ title, href, color, icon }) => (
+        <a key={title} href={href} target="_blank" rel="noreferrer" aria-label={`Oswal Genset Care on ${title}`} title={title} className={`flex h-10 w-10 items-center justify-center rounded-full ${color} text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}>
+          {icon}
+        </a>
+      ))}
+    </nav>
+  )
+}
 
 const services = [
   {
@@ -169,6 +215,7 @@ const brandsIframeDocument = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     * { box-sizing: border-box; }
+    html, body { overflow: hidden; }
     body { margin: 0; background: #0b1b2b; color: #f4f4f5; font-family: Arial, sans-serif; }
     main { padding: 40px 4vw 24px; }
     .heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
@@ -186,9 +233,11 @@ const brandsIframeDocument = `<!doctype html>
     .brand { margin-top: 16px; color: #fff; font-size: 17px; font-weight: 800; }
     .caption { margin-top: 8px; color: #a9bacb; font-size: 14px; }
     @media (max-width: 600px) {
-      main { padding: 26px 18px 20px; }
-      .heading { align-items: flex-start; margin-bottom: 22px; }
-      .description { font-size: 15px; }
+      main { padding: 20px 18px 16px; }
+      .eyebrow { margin-bottom: 12px; }
+      .heading { align-items: flex-start; margin-bottom: 14px; }
+      h1 { font-size: 30px; }
+      .description { margin-top: 12px; font-size: 14px; line-height: 1.5; }
       .controls { display: none; }
       .card { min-width: 190px; min-height: 145px; flex-basis: 190px; padding: 20px; }
     }
@@ -297,6 +346,8 @@ function App() {
   const [activeMegaMenu, setActiveMegaMenu] = useState(null)
   const [openFaq, setOpenFaq] = useState(0)
   const [submitted, setSubmitted] = useState(false)
+  const [brandsPanelVisible, setBrandsPanelVisible] = useState(false)
+  const [mobileSocialOpen, setMobileSocialOpen] = useState(false)
   const megaMenuRef = useRef(null)
   const routeSlug = window.location.pathname.replace(/^\/+|\/+$/g, '')
   const selectedService = servicePages.find((service) => service.slug === routeSlug)
@@ -340,6 +391,18 @@ function App() {
     const canonical = document.querySelector('link[rel="canonical"]')
     if (canonical) canonical.setAttribute('href', `${window.location.origin}${window.location.pathname}`)
   }, [heroDescription, pageTitle, selectedArea?.name, selectedArea?.region, unknownRoute])
+
+  useEffect(() => {
+    const brandsPanel = document.getElementById('generator-brands-panel')
+    if (!brandsPanel) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setBrandsPanelVisible(entry.isIntersecting)
+      if (entry.isIntersecting) setMobileSocialOpen(false)
+    })
+    observer.observe(brandsPanel)
+    return () => observer.disconnect()
+  }, [])
 
   function getPageSectionUrl(section) {
     return `#${section}`
@@ -402,7 +465,7 @@ function App() {
       <header className="relative z-20 border-b border-slate-100 bg-white">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href={landingPage ? '/' : '#'} className="flex items-center gap-3" aria-label="Oswal Genset Care home">
-            <img src={oswalLogo} alt="Oswal Genset Care - diesel generator sales and service" width="160" height="48" fetchPriority="high" className="h-12 w-40 rounded-md bg-white object-cover" />
+            <img src={oswalLogo} alt="Oswal Genset Care - diesel generator sales and service" width="160" height="48" fetchpriority="high" className="h-12 w-40 rounded-md bg-white object-cover" />
           </a>
           <nav ref={megaMenuRef} className="relative hidden items-center gap-2 text-xs font-semibold text-slate-600 xl:flex" onMouseLeave={() => setActiveMegaMenu(null)}>
             <a className="inline-flex items-center gap-2 rounded-lg bg-ember px-4 py-2.5 font-bold text-[#111315] transition hover:brightness-110" href={landingPage ? '/' : '#'}><Home size={15} /> Home</a>
@@ -533,11 +596,12 @@ function App() {
           </div>
         </section>
 
-        <section className="overflow-hidden bg-[#0b1b2b]">
+        <section id="generator-brands-panel" className="overflow-hidden bg-[#0b1b2b]">
           <iframe
             title="Oswal Genset Care generator brands"
             srcDoc={brandsIframeDocument}
-            className="block h-[410px] w-full border-0 sm:h-[440px]"
+            className="block h-[460px] w-full border-0 sm:h-[440px]"
+            scrolling="no"
             loading="lazy"
             sandbox="allow-scripts"
           />
@@ -641,10 +705,10 @@ function App() {
                 <a
                   key={area.slug}
                   href={getAreaPageUrl(area.slug)}
-                  className="group flex min-h-[96px] items-center justify-center rounded-lg border border-slate-200 bg-[#13283d] px-4 text-center transition hover:-translate-y-0.5 hover:border-ember"
+                  className="group flex min-h-[96px] min-w-0 items-center justify-center rounded-lg border border-slate-200 bg-[#13283d] px-4 text-center transition hover:-translate-y-0.5 hover:border-ember"
                 >
-                  <span>
-                    <span className={`block font-display text-lg font-extrabold ${area.slug === 'kolkata' ? 'text-ember' : 'text-white'} group-hover:text-ember`}>{area.name}</span>
+                  <span className="min-w-0">
+                    <span className={`block break-words font-display text-lg font-extrabold ${area.slug === 'kolkata' ? 'text-ember' : 'text-white'} group-hover:text-ember`}>{area.name}</span>
                     <span className="mt-2 block text-xs text-white/80">Generator repair services</span>
                   </span>
                 </a>
@@ -672,28 +736,22 @@ function App() {
         </section>
       </main>
 
-      <div className="fixed bottom-5 right-5 z-30 flex flex-col gap-2">
+      <div className={`fixed bottom-5 right-5 z-30 hidden flex-col gap-2 sm:flex ${brandsPanelVisible ? 'invisible' : ''}`}>
         <a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-2 rounded-full bg-ember px-5 py-3 text-sm font-bold text-[#111315] shadow-xl transition hover:brightness-110"><Phone size={16} /> Call {BUSINESS_PHONE_DISPLAY}</a>
         <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-[#071321] shadow-xl transition hover:bg-emerald-400" aria-label="WhatsApp Oswal Genset Care"><MessageCircle size={16} /> WhatsApp</a>
       </div>
 
-      <nav aria-label="Social media" className="fixed bottom-24 left-3 z-30 flex gap-2 sm:bottom-5 sm:left-5 sm:flex-col">
-        <a href="https://www.facebook.com/p/oswal-genset-care-61575892766442/" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on Facebook" title="Facebook" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7V10H6.7v3h2.9v8h3.9Z" /></svg>
-        </a>
-        <a href="https://www.instagram.com/oswalgensetcareogc" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on Instagram" title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 via-pink-600 to-orange-400 text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" /></svg>
-        </a>
-        <a href="https://x.com/CareOswal11855" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" /></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/oswalgensetcare/" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0a66c2] text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.06 18.34H5.1V9.1h2.96v9.24ZM6.58 7.84a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm11.76 10.5h-2.95v-4.5c0-1.07-.02-2.45-1.5-2.45-1.5 0-1.73 1.17-1.73 2.37v4.58H9.2V9.1h2.83v1.26h.04c.39-.73 1.36-1.5 2.8-1.5 3 0 3.57 1.97 3.57 4.53v4.95Z" /></svg>
-        </a>
-        <a href="https://www.youtube.com/@oswalgensetcare-dm3wz" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ff0033] text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg>
-        </a>
-      </nav>
+      <SocialLinks className={`fixed bottom-[132px] right-5 z-30 hidden flex-col gap-2 sm:flex ${brandsPanelVisible ? 'invisible' : ''}`} />
+      <div className={`fixed bottom-5 right-5 z-30 flex flex-col items-center gap-2 sm:hidden ${brandsPanelVisible ? 'invisible' : ''}`}>
+        <div className="relative">
+          {mobileSocialOpen && <SocialLinks className="absolute bottom-full right-0 mb-2 flex flex-col gap-2" />}
+          <button type="button" aria-label={mobileSocialOpen ? 'Close social media links' : 'Open social media links'} aria-expanded={mobileSocialOpen} onClick={() => setMobileSocialOpen(!mobileSocialOpen)} className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-blue text-[#071321] shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            {mobileSocialOpen ? <X size={20} /> : <Share2 size={20} />}
+          </button>
+        </div>
+        <a href={`tel:+${BUSINESS_PHONE}`} aria-label={`Call ${BUSINESS_PHONE_DISPLAY}`} title="Call" className="flex h-11 w-11 items-center justify-center rounded-full bg-ember text-[#111315] shadow-xl"><Phone size={18} /></a>
+        <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" aria-label="WhatsApp Oswal Genset Care" title="WhatsApp" className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-[#071321] shadow-xl"><MessageCircle size={18} /></a>
+      </div>
 
       <footer className="bg-ink py-14 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
