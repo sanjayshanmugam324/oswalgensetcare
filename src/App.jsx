@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import oswalLogo from './assets/oswalgensetcarelogo.png'
 import dieselGeneratorImage from './assets/Diesel Generator.png'
-import rentalGeneratorImage from './assets/rental-dg.webp'
 import amcMaintenanceImage from './assets/amc-maintance.webp'
 import emergencyRepairImage from './assets/24_7 Emergency Generator Repair.png'
 import {
@@ -47,11 +46,11 @@ const services = [
   },
   {
     number: '02',
-    slug: 'generator-rentals',
-    title: 'Generator Rentals',
-    description: 'Short-term and standby generator hire for events, construction work, outages and temporary site requirements.',
-    image: rentalGeneratorImage,
-    tag: 'Flexible power',
+    slug: 'emergency-generator-repairs',
+    title: 'Repair &  Services',
+    description: 'Inspection, troubleshooting and maintenance support for generator faults, shutdowns and unstable output.',
+    image: emergencyRepairImage,
+    tag: 'Expert care',
   },
   {
     number: '03',
