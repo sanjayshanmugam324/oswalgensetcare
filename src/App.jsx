@@ -551,7 +551,7 @@ function App() {
 
         <section id="about" className="scroll-mt-20 bg-white py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
-            <div><SectionHeading eyebrow="Why choose Oswal" title="Local coordination for complete genset needs." copy="Oswal Genset Care provides generator sales, rental and maintenance enquiries through a Chennai office in Keelkattalai." />
+            <div><SectionHeading eyebrow="Why choose Oswal" title="Local coordination for complete genset needs." copy="Oswal Genset Care provides generator sales, repair & services, rental and maintenance enquiries through a Chennai office in Keelkattalai." />
               <div className="mt-8 rounded-xl bg-cream p-5"><div className="flex gap-3"><BadgeCheck className="mt-0.5 shrink-0 text-ember" size={22} /><div><h3 className="font-display font-bold">One team, multiple requirements</h3><p className="mt-1 text-sm leading-6 text-muted">Discuss capacity selection, hire periods, routine care and repair work with the same contact point.</p></div></div></div>
             </div>
             <div className="grid gap-x-7 gap-y-8 sm:grid-cols-2">
