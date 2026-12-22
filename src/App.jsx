@@ -110,7 +110,16 @@ const servicePages = [
   },
 ]
 
-const serviceMenuItems = servicePages.map((service) => ({
+const serviceMenuItems = [
+  servicePages[0],
+  {
+    icon: Wrench,
+    slug: 'emergency-generator-repairs',
+    title: 'Repair & Services',
+    description: 'Inspection, troubleshooting and maintenance support for generator faults, shutdowns and unstable output.',
+  },
+  ...servicePages.slice(1),
+].map((service) => ({
   ...service,
   href: `/${encodeURIComponent(service.slug)}`,
 }))
