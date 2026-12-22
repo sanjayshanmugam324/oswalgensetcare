@@ -566,7 +566,7 @@ function App() {
               <SectionHeading eyebrow="Power solutions" title="Capacity for a wide range of requirements." copy="Choose from 5 kVA to 2,250 kVA generator solutions for homes, commercial sites and industrial operations." />
               <ul className="mt-7 grid gap-4 text-sm leading-6 text-slate-300">
                 {[
-                  'Diesel generator sales and rentals',
+                  'Diesel generator sales, repair, AMC and maintenance',
                   'Cummins, Kirloskar, Ashok Leyland and more',
                   'Annual Maintenance Contracts and servicing',
                   '24/7 emergency generator repair support',
