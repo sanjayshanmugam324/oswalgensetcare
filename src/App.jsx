@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import oswalLogo from './assets/oswalgensetcarelogo.png'
+import dieselGeneratorImage from './assets/Diesel Generator.png'
+import rentalGeneratorImage from './assets/rental-dg.webp'
+import amcMaintenanceImage from './assets/amc-maintance.webp'
+import emergencyRepairImage from './assets/24_7 Emergency Generator Repair.png'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -38,7 +42,7 @@ const services = [
     slug: 'diesel-generator-sales',
     title: 'Diesel Generator Sales',
     description: 'Choose diesel genset options from 5 kVA to 2,250 kVA for residential, commercial and industrial applications.',
-    image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',
+    image: dieselGeneratorImage,
     tag: '5–2,250 kVA',
   },
   {
@@ -46,7 +50,7 @@ const services = [
     slug: 'generator-rentals',
     title: 'Generator Rentals',
     description: 'Short-term and standby generator hire for events, construction work, outages and temporary site requirements.',
-    image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80',
+    image: rentalGeneratorImage,
     tag: 'Flexible power',
   },
   {
@@ -54,7 +58,7 @@ const services = [
     slug: 'generator-amc-maintenance',
     title: 'AMC & Maintenance',
     description: 'Scheduled inspections and maintenance plans designed to reduce avoidable breakdowns and downtime.',
-    image: 'https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=900&q=80',
+    image: amcMaintenanceImage,
     tag: 'Planned care',
   },
   {
@@ -62,7 +66,7 @@ const services = [
     slug: 'emergency-generator-repairs',
     title: '24/7 Emergency Repairs',
     description: 'On-call assistance for starting problems, shutdowns, unstable output and other urgent faults.',
-    image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',
+    image: emergencyRepairImage,
     tag: 'Round-the-clock',
   },
 ]
