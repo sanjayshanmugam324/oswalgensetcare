@@ -536,7 +536,7 @@ function App() {
           <div className="mx-auto max-w-[1480px] px-5 sm:px-8">
             <div className="mb-12">
               <p className="mb-4 text-xs font-bold uppercase tracking-[.2em] text-ember">Easy service process</p>
-              <h2 className="max-w-[950px] font-display text-4xl font-extrabold leading-tight tracking-[-.04em] sm:text-5xl lg:text-[54px]">How Our Generator Repair Service<br className="hidden sm:block" /> Works</h2>
+              <h2 className="max-w-[950px] font-display text-4xl font-extrabold leading-tight tracking-[-.04em] sm:text-5xl lg:text-[54px]">How Our Generator<br className="hidden sm:block" /> Repair & Service Works</h2>
               <p className="mt-5 text-base leading-7 text-white/65 sm:text-lg">A clear sequence from the first call to an inspected, approved and tested service outcome.</p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
