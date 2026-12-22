@@ -48,7 +48,7 @@ const services = [
   {
     number: '02',
     slug: 'emergency-generator-repairs',
-    title: 'Repair & Services',
+    title: 'Generator Repair & Services',
     description: 'Inspection, troubleshooting and maintenance support for generator faults, shutdowns and unstable output.',
     image: repairServicesImage,
     tag: 'Expert care',
@@ -126,6 +126,8 @@ const serviceMenuItems = [
 
 const serviceAreas = [
   { slug: 'chennai', name: 'Chennai' },
+  { slug: 'guindy', name: 'Guindy', region: 'Chennai, Tamil Nadu' },
+  { slug: 'tambaram', name: 'Tambaram', region: 'Chennai, Tamil Nadu' },
   { slug: 'coimbatore', name: 'Coimbatore' },
   { slug: 'madurai', name: 'Madurai' },
   { slug: 'tiruchirappalli', name: 'Tiruchirappalli' },
@@ -142,6 +144,7 @@ const serviceAreas = [
   { slug: 'karur', name: 'Karur' },
   { slug: 'tiruvannamalai', name: 'Tiruvannamalai' },
   { slug: 'cuddalore', name: 'Cuddalore' },
+  { slug: 'pondicherry', name: 'Pondicherry', region: 'Puducherry' },
   { slug: 'villupuram', name: 'Villupuram' },
   { slug: 'tiruvallur', name: 'Tiruvallur' },
   { slug: 'chengalpattu', name: 'Chengalpattu' },
@@ -153,6 +156,8 @@ const serviceAreas = [
   { slug: 'kovilambakkam', name: 'Kovilambakkam' },
   { slug: 'nanganallur', name: 'Nanganallur' },
   { slug: 'velachery', name: 'Velachery' },
+  { slug: 'bengaluru', name: 'Bengaluru', region: 'Karnataka' },
+  { slug: 'hyderabad', name: 'Hyderabad', region: 'Telangana' },
 ]
 
 const brands = ['CUMMINS', 'KIRLOSKAR', 'ASHOK LEYLAND', 'MAHINDRA', 'EICHER', 'TATA', 'ESCORTS', 'GREAVES', 'KOEL']
@@ -263,7 +268,7 @@ function getAreaPageUrl(slug) {
   return `/${encodeURIComponent(slug)}`
 }
 
-function QuickEnquiryForm({ onSubmit, submitted, description, defaultCity, defaultService = '' }) {
+function QuickEnquiryForm({ onSubmit, submitted, description, defaultService = '' }) {
   return (
     <form id="quick-enquiry" onSubmit={onSubmit} className="scroll-mt-24 rounded-2xl border border-ember/30 bg-white p-6 text-ink shadow-2xl sm:p-8">
       <div className="mb-6">
@@ -274,9 +279,9 @@ function QuickEnquiryForm({ onSubmit, submitted, description, defaultCity, defau
       <div className="grid gap-x-3 gap-y-5 sm:grid-cols-2">
         <label className="grid gap-1.5 text-xs font-semibold text-slate-300">Your name * <input required name="name" placeholder="Enter your name" className="h-14 rounded-lg border border-slate-200 px-3 text-sm font-normal text-ink outline-none transition placeholder:text-slate-400 focus:border-ember focus:ring-2 focus:ring-amber-900/30" /></label>
         <label className="grid gap-1.5 text-xs font-semibold text-slate-300">Mobile number * <input required name="phone" type="tel" placeholder="10-digit mobile number" className="h-14 rounded-lg border border-slate-200 px-3 text-sm font-normal text-ink outline-none transition placeholder:text-slate-400 focus:border-ember focus:ring-2 focus:ring-amber-900/30" /></label>
-        <label className="grid gap-1.5 text-xs font-semibold text-slate-300">City / area * <input required name="city" defaultValue={defaultCity} placeholder="Your city or area" className="h-14 rounded-lg border border-slate-200 px-3 text-sm font-normal text-ink outline-none transition placeholder:text-slate-400 focus:border-ember focus:ring-2 focus:ring-amber-900/30" /></label>
+        <label className="grid gap-1.5 text-xs font-semibold text-slate-300">City / area * <input required name="city" placeholder="Your city or area" className="h-14 rounded-lg border border-slate-200 px-3 text-sm font-normal text-ink outline-none transition placeholder:text-slate-400 focus:border-ember focus:ring-2 focus:ring-amber-900/30" /></label>
         <label className="grid gap-1.5 text-xs font-semibold text-slate-300">Service required *
-          <select required name="service" defaultValue={defaultService} className="h-14 rounded-lg border border-slate-200 bg-white px-3 text-sm font-normal text-ink outline-none transition focus:border-ember focus:ring-2 focus:ring-amber-900/30"><option value="" disabled>Select service</option><option>Generator sales</option><option>Generator rental</option><option>AMC & maintenance</option><option>24/7 emergency repair</option><option>Other / not sure</option></select>
+          <select required name="service" defaultValue={defaultService} className="h-14 rounded-lg border border-slate-200 bg-white px-3 text-sm font-normal text-ink outline-none transition focus:border-ember focus:ring-2 focus:ring-amber-900/30"><option value="" disabled>Select service</option><option>Generator sales</option><option>Repair & Services</option><option>Generator rental</option><option>AMC & maintenance</option><option>24/7 emergency repair</option><option>Other / not sure</option></select>
         </label>
       </div>
       <label className="mt-4 grid gap-1.5 text-xs font-semibold text-slate-300">Generator brand / capacity / requirement <textarea name="details" rows="3" placeholder="e.g. Cummins 125 kVA, for rental / purchase..." className="min-h-[92px] resize-none rounded-lg border border-slate-200 px-3 py-3 text-sm font-normal text-ink outline-none transition placeholder:text-slate-400 focus:border-ember focus:ring-2 focus:ring-amber-900/30" /></label>
@@ -307,8 +312,8 @@ function App() {
   const pageTitle = selectedService
     ? `${selectedService.title} in Chennai & Tamil Nadu | Oswal Genset Care`
     : selectedArea
-      ? `Diesel Generator Sales, Rental & Repair in ${selectedArea.name}, Tamil Nadu | Oswal Genset Care`
-      : 'Diesel Generator Sales, Rental & Repair in Chennai & Tamil Nadu | Oswal Genset Care'
+      ? `Diesel Generator Sales, Rental & Repair in ${selectedArea.name}, ${selectedArea.region || 'Tamil Nadu'} | Oswal Genset Care`
+      : 'Diesel Generator Repair & Services in Chennai, Tamil Nadu & Nearby Cities | Oswal Genset Care'
 
   useEffect(() => {
     const robotsMeta = document.querySelector('meta[name="robots"]')
@@ -324,15 +329,17 @@ function App() {
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', heroDescription)
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', `${window.location.origin}${window.location.pathname}`)
 
-    const locationKeyword = selectedArea?.name ? ` in ${selectedArea.name}, Tamil Nadu` : ' in Chennai and Tamil Nadu'
+    const locationKeyword = selectedArea?.name
+      ? ` in ${selectedArea.name}, ${selectedArea.region || 'Tamil Nadu'}`
+      : ' in Chennai and Tamil Nadu'
     document.querySelector('meta[name="keywords"]')?.setAttribute(
       'content',
-      `diesel generator sales${locationKeyword}, generator rental${locationKeyword}, generator repair${locationKeyword}, DG set repair${locationKeyword}, generator AMC${locationKeyword}, emergency generator service${locationKeyword}, generator maintenance${locationKeyword}, 24 hour generator repair${locationKeyword}, 5 kVA to 2250 kVA generators${locationKeyword}`,
+      `diesel generator sales${locationKeyword}, generator rental${locationKeyword}, generator repair${locationKeyword}, DG set repair${locationKeyword}, generator AMC${locationKeyword}, emergency generator service${locationKeyword}, generator maintenance${locationKeyword}, 24 hour generator repair${locationKeyword}, 5 kVA to 2250 kVA generators${locationKeyword}, generator repair in Guindy, generator service in Tambaram, generator repair in Pondicherry, diesel generator repair in Bengaluru, generator repair in Hyderabad`,
     )
 
     const canonical = document.querySelector('link[rel="canonical"]')
     if (canonical) canonical.setAttribute('href', `${window.location.origin}${window.location.pathname}`)
-  }, [heroDescription, pageTitle, selectedArea?.name, unknownRoute])
+  }, [heroDescription, pageTitle, selectedArea?.name, selectedArea?.region, unknownRoute])
 
   function getPageSectionUrl(section) {
     return `#${section}`
@@ -506,7 +513,6 @@ function App() {
             <QuickEnquiryForm
               onSubmit={submitEnquiry}
               submitted={submitted}
-              defaultCity={selectedArea?.name || 'Chennai'}
               description="Enter your location and generator requirement so the right support team can respond."
             />
           </div>
@@ -624,10 +630,10 @@ function App() {
             <div className="max-w-3xl">
               <p className="mb-4 text-xs font-extrabold uppercase tracking-[.2em] text-ember">Our Service Network</p>
               <h2 className="font-display text-4xl font-extrabold leading-[1.12] tracking-[-.04em] text-white sm:text-5xl lg:text-[48px]">
-                Diesel Generator Repair & Services Across Tamil Nadu
+                Diesel Generator Repair & Services Across Tamil Nadu & Nearby Cities
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">
-                Browse the cities and neighbourhoods listed by Oswal Genset Care. Select a location to prepare a relevant generator enquiry or call for current availability.
+                Browse generator service locations across Tamil Nadu, Guindy and Tambaram, Pondicherry, Bengaluru and Hyderabad. Select a location to enquire about generator repair and service availability.
               </p>
             </div>
             <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -672,6 +678,9 @@ function App() {
       </div>
 
       <nav aria-label="Social media" className="fixed bottom-24 left-3 z-30 flex gap-2 sm:bottom-5 sm:left-5 sm:flex-col">
+        <a href="https://www.facebook.com/p/oswal-genset-care-61575892766442/" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on Facebook" title="Facebook" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7V10H6.7v3h2.9v8h3.9Z" /></svg>
+        </a>
         <a href="https://www.instagram.com/oswalgensetcareogc" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on Instagram" title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 via-pink-600 to-orange-400 text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" /></svg>
         </a>
