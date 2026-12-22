@@ -3,6 +3,7 @@ import oswalLogo from './assets/oswalgensetcarelogo.png'
 import dieselGeneratorImage from './assets/Diesel Generator.png'
 import amcMaintenanceImage from './assets/amc-maintance.webp'
 import emergencyRepairImage from './assets/24_7 Emergency Generator Repair.png'
+import repairServicesImage from './assets/Repair & Services.webp'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -47,9 +48,9 @@ const services = [
   {
     number: '02',
     slug: 'emergency-generator-repairs',
-    title: 'Repair &  Services',
+    title: 'Repair & Services',
     description: 'Inspection, troubleshooting and maintenance support for generator faults, shutdowns and unstable output.',
-    image: emergencyRepairImage,
+    image: repairServicesImage,
     tag: 'Expert care',
   },
   {
@@ -380,12 +381,7 @@ function App() {
       )}
       {!unknownRoute && (
       <>
-      <div className="bg-ink text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs sm:px-8">
-          <p className="flex items-center gap-2 text-white/75"><span className="h-1.5 w-1.5 rounded-full bg-ember" /> DG sales, rental & service · Chennai</p>
-          <a href={`tel:+${BUSINESS_PHONE}`} className="hidden items-center gap-2 font-semibold transition hover:text-brand-blue sm:flex"><Phone size={13} /> {BUSINESS_PHONE_DISPLAY}</a>
-        </div>
-      </div>
+   
 
       <header className="relative z-20 border-b border-slate-100 bg-white">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -467,7 +463,7 @@ function App() {
             <div className="max-w-[760px]">
               <div className="mb-8 flex items-center gap-3 text-sm font-extrabold uppercase tracking-[.08em] text-ember">
                 <span className="h-1 w-8 bg-ember" />
-                ★ Generator sales, rental and service support
+                ★ Generator sales, services and rental  support
               </div>
               <h1 className="font-display text-[42px] font-extrabold leading-[1.08] tracking-[-.055em] sm:text-6xl lg:text-[68px]">
                 {selectedService ? (
@@ -478,11 +474,11 @@ function App() {
                   </>
                 ) : selectedArea ? (
                   <>
-                    Generator Repair &amp;<br className="hidden sm:block" /> Maintenance Services in <span className="text-ember">{selectedArea.name}</span>
+                    Generator Repair &amp; Services<br className="hidden sm:block" /> Maintenance  in <span className="text-ember">{selectedArea.name}</span>
                   </>
                 ) : (
                   <>
-                    Generator Repair &amp;<br className="hidden sm:block" /> Maintenance Services in <span className="text-ember">Chennai</span>
+                    Generator Repair &amp; Services<br className="hidden sm:block" /> Maintenance  in <span className="text-ember">Chennai</span>
                   </>
                 )}
               </h1>
@@ -665,6 +661,21 @@ function App() {
         <a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex items-center gap-2 rounded-full bg-ember px-5 py-3 text-sm font-bold text-[#111315] shadow-xl transition hover:brightness-110"><Phone size={16} /> Call {BUSINESS_PHONE_DISPLAY}</a>
         <a href={`https://wa.me/${BUSINESS_PHONE}?text=${encodeURIComponent('Hello Oswal Genset Care, I need help with a generator.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-[#071321] shadow-xl transition hover:bg-emerald-400" aria-label="WhatsApp Oswal Genset Care"><MessageCircle size={16} /> WhatsApp</a>
       </div>
+
+      <nav aria-label="Social media" className="fixed bottom-24 left-3 z-30 flex gap-2 sm:bottom-5 sm:left-5 sm:flex-col">
+        <a href="https://www.instagram.com/oswalgensetcareogc" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on Instagram" title="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 via-pink-600 to-orange-400 text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" /></svg>
+        </a>
+        <a href="https://x.com/CareOswal11855" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on X" title="X" className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" /></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/oswalgensetcare/" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on LinkedIn" title="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0a66c2] text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8.06 18.34H5.1V9.1h2.96v9.24ZM6.58 7.84a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm11.76 10.5h-2.95v-4.5c0-1.07-.02-2.45-1.5-2.45-1.5 0-1.73 1.17-1.73 2.37v4.58H9.2V9.1h2.83v1.26h.04c.39-.73 1.36-1.5 2.8-1.5 3 0 3.57 1.97 3.57 4.53v4.95Z" /></svg>
+        </a>
+        <a href="https://www.youtube.com/@oswalgensetcare-dm3wz" target="_blank" rel="noreferrer" aria-label="Oswal Genset Care on YouTube" title="YouTube" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ff0033] text-white shadow-xl transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg>
+        </a>
+      </nav>
 
       <footer className="bg-ink py-14 text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
