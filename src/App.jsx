@@ -619,7 +619,7 @@ function App() {
             <div className="max-w-3xl">
               <p className="mb-4 text-xs font-extrabold uppercase tracking-[.2em] text-ember">Our Service Network</p>
               <h2 className="font-display text-4xl font-extrabold leading-[1.12] tracking-[-.04em] text-white sm:text-5xl lg:text-[48px]">
-                Diesel Generator Services Across Tamil Nadu
+                Diesel Generator Repair & Services Across Tamil Nadu
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-7 text-white/65">
                 Browse the cities and neighbourhoods listed by Oswal Genset Care. Select a location to prepare a relevant generator enquiry or call for current availability.
