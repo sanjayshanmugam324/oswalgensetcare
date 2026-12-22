@@ -647,7 +647,7 @@ function App() {
             <p className="mb-6 text-xs font-extrabold uppercase tracking-[.22em] text-ember sm:text-sm">Request Generator Service</p>
             <span className="mx-auto mb-5 block h-1 w-12 bg-ember" />
             <h2 className="font-display text-4xl font-extrabold leading-[1.12] tracking-[-.04em] sm:text-5xl">
-              Need Emergency Generator Repair<br className="hidden sm:block" /> or AMC?
+              Need Emergency Generator Repair & Services <br className="hidden sm:block" /> or AMC?
             </h2>
             <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-white/75 sm:text-lg">
               Connect directly with our engineering team for immediate troubleshooting assistance, planned maintenance, or written estimates.
@@ -671,7 +671,7 @@ function App() {
           <div className="grid gap-x-10 gap-y-12 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
             <div>
               <a href="/" className="inline-flex items-center" aria-label="Oswal Genset Care home"><img src={oswalLogo} alt="Oswal Genset Care Chennai and Tamil Nadu" width="192" height="56" loading="lazy" className="h-14 w-48 rounded-md bg-white object-cover" /></a>
-              <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Diesel generator sales, rentals, AMC and 24/7 repair support for Chennai and nearby areas.</p>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">Diesel generator sales,services, rentals, AMC and 24/7 repair support for Chennai and nearby areas.</p>
               <p className="mt-4 max-w-sm text-xs leading-6 text-white/80">{BUSINESS_ADDRESS}</p>
               <a className="mt-3 flex items-center gap-2 text-sm text-white/75 transition hover:text-brand-blue" href={`mailto:${BUSINESS_EMAIL}`}><Mail size={15} /> {BUSINESS_EMAIL}</a>
               <p className="mt-2 text-xs text-white/80">Key Contact: Manoharan B (CEO / Manager)</p>
