@@ -1,41 +1,41 @@
 {
   "name": "Oswal Genset Care",
   "description": "Diesel generator sales, rental, AMC maintenance and emergency repair services in Chennai and Tamil Nadu.",
-  "url": "https://www.oswalgensetcare.com/",
+  "url": "https://enquiry.oswalgensetcare.in/",
   "entries": [
     {
       "id": "homepage",
       "name": "Oswal Genset Care",
       "description": "Diesel generator sales, rental, AMC maintenance and emergency repair services in Chennai and Tamil Nadu.",
-      "url": "https://www.oswalgensetcare.com/",
+      "url": "https://enquiry.oswalgensetcare.in/",
       "type": "website"
     },
     {
       "id": "diesel-generator-sales",
       "name": "Diesel Generator Sales",
       "description": "Diesel generator sales from 5 kVA to 2,250 kVA.",
-      "url": "https://www.oswalgensetcare.com/diesel-generator-sales",
+      "url": "https://enquiry.oswalgensetcare.in/diesel-generator-sales",
       "type": "service"
     },
     {
       "id": "generator-rentals",
       "name": "Generator Rentals",
       "description": "Temporary and standby diesel generator rental.",
-      "url": "https://www.oswalgensetcare.com/generator-rentals",
+      "url": "https://enquiry.oswalgensetcare.in/generator-rentals",
       "type": "service"
     },
     {
       "id": "generator-amc-maintenance",
       "name": "Generator AMC and Maintenance",
       "description": "Scheduled generator inspection and annual maintenance contracts.",
-      "url": "https://www.oswalgensetcare.com/generator-amc-maintenance",
+      "url": "https://enquiry.oswalgensetcare.in/generator-amc-maintenance",
       "type": "service"
     },
     {
       "id": "emergency-generator-repairs",
       "name": "Emergency Generator Repair",
       "description": "Emergency and 24/7 diesel generator repair support.",
-      "url": "https://www.oswalgensetcare.com/emergency-generator-repairs",
+      "url": "https://enquiry.oswalgensetcare.in/emergency-generator-repairs",
       "type": "service"
     }
   ]

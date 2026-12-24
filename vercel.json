@@ -27,6 +27,28 @@
       ]
     },
     {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -58,14 +80,59 @@
           "value": "oswalgensetcare.com"
         }
       ],
-      "destination": "https://www.oswalgensetcare.com/$1",
+      "destination": "https://enquiry.oswalgensetcare.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.oswalgensetcare.com"
+        }
+      ],
+      "destination": "https://enquiry.oswalgensetcare.in/$1",
       "permanent": true
     }
   ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/diesel-generator-sales", "destination": "/index.html" },
+    { "source": "/generator-rentals", "destination": "/index.html" },
+    { "source": "/generator-amc-maintenance", "destination": "/index.html" },
+    { "source": "/emergency-generator-repairs", "destination": "/index.html" },
+    { "source": "/chennai", "destination": "/index.html" },
+    { "source": "/coimbatore", "destination": "/index.html" },
+    { "source": "/madurai", "destination": "/index.html" },
+    { "source": "/tiruchirappalli", "destination": "/index.html" },
+    { "source": "/salem", "destination": "/index.html" },
+    { "source": "/tiruppur", "destination": "/index.html" },
+    { "source": "/erode", "destination": "/index.html" },
+    { "source": "/vellore", "destination": "/index.html" },
+    { "source": "/thanjavur", "destination": "/index.html" },
+    { "source": "/dindigul", "destination": "/index.html" },
+    { "source": "/thoothukudi", "destination": "/index.html" },
+    { "source": "/tirunelveli", "destination": "/index.html" },
+    { "source": "/nagercoil", "destination": "/index.html" },
+    { "source": "/hosur", "destination": "/index.html" },
+    { "source": "/karur", "destination": "/index.html" },
+    { "source": "/tiruvannamalai", "destination": "/index.html" },
+    { "source": "/cuddalore", "destination": "/index.html" },
+    { "source": "/villupuram", "destination": "/index.html" },
+    { "source": "/tiruvallur", "destination": "/index.html" },
+    { "source": "/chengalpattu", "destination": "/index.html" },
+    { "source": "/kanchipuram", "destination": "/index.html" },
+    { "source": "/keelkattalai", "destination": "/index.html" },
+    { "source": "/medavakkam", "destination": "/index.html" },
+    { "source": "/pallikaranai", "destination": "/index.html" },
+    { "source": "/madipakkam", "destination": "/index.html" },
+    { "source": "/kovilambakkam", "destination": "/index.html" },
+    { "source": "/nanganallur", "destination": "/index.html" },
+    { "source": "/velachery", "destination": "/index.html" },
+    { "source": "/guindy", "destination": "/index.html" },
+    { "source": "/tambaram", "destination": "/index.html" },
+    { "source": "/pondicherry", "destination": "/index.html" },
+    { "source": "/bengaluru", "destination": "/index.html" },
+    { "source": "/hyderabad", "destination": "/index.html" }
   ]
 }

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import oswalLogo from './assets/oswalgensetcarelogo.png'
-import dieselGeneratorImage from './assets/Diesel Generator.png'
+import oswalLogo from './assets/oswalgensetcarelogo.webp'
+import dieselGeneratorImage from './assets/diesel-generator.webp'
 import amcMaintenanceImage from './assets/amc-maintance.webp'
-import emergencyRepairImage from './assets/24_7 Emergency Generator Repair.png'
+import emergencyRepairImage from './assets/emergency-generator-repair.webp'
 import repairServicesImage from './assets/Repair & Services.webp'
 import {
   ArrowRight,
@@ -364,13 +364,14 @@ function App() {
     ? `${selectedService.title} in Chennai & Tamil Nadu | Oswal Genset Care`
     : selectedArea
       ? `Diesel Generator Sales, Rental & Repair in ${selectedArea.name}, ${selectedArea.region || 'Tamil Nadu'} | Oswal Genset Care`
-      : 'Diesel Generator Repair & Services in Chennai, Tamil Nadu & Nearby Cities | Oswal Genset Care'
+      : 'Generator Repair & AMC in Chennai | Oswal Genset Care'
 
   useEffect(() => {
     const robotsMeta = document.querySelector('meta[name="robots"]')
     if (unknownRoute) {
       document.title = '404 - Page Not Found | Oswal Genset Care'
       robotsMeta?.setAttribute('content', 'noindex, follow')
+      document.querySelector('link[rel="canonical"]')?.remove()
       return
     }
     robotsMeta?.setAttribute('content', 'index, follow, max-image-preview:large')
@@ -378,7 +379,7 @@ function App() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', heroDescription)
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', pageTitle)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', heroDescription)
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `${window.location.origin}${window.location.pathname}`)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', `https://enquiry.oswalgensetcare.in${window.location.pathname}`)
 
     const locationKeyword = selectedArea?.name
       ? ` in ${selectedArea.name}, ${selectedArea.region || 'Tamil Nadu'}`
@@ -389,7 +390,14 @@ function App() {
     )
 
     const canonical = document.querySelector('link[rel="canonical"]')
-    if (canonical) canonical.setAttribute('href', `${window.location.origin}${window.location.pathname}`)
+    if (canonical) {
+      canonical.setAttribute('href', `https://enquiry.oswalgensetcare.in${window.location.pathname}`)
+    } else {
+      const canonicalLink = document.createElement('link')
+      canonicalLink.setAttribute('rel', 'canonical')
+      canonicalLink.setAttribute('href', `https://enquiry.oswalgensetcare.in${window.location.pathname}`)
+      document.head.appendChild(canonicalLink)
+    }
   }, [heroDescription, pageTitle, selectedArea?.name, selectedArea?.region, unknownRoute])
 
   useEffect(() => {
@@ -553,11 +561,11 @@ function App() {
                   </>
                 ) : selectedArea ? (
                   <>
-                    Generator Repair &amp; Services<br className="hidden sm:block" /> Maintenance  in <span className="text-ember">{selectedArea.name}</span>
+                    Diesel Generator Repair &amp; Maintenance<br className="hidden sm:block" /> in <span className="text-ember">{selectedArea.name}</span>
                   </>
                 ) : (
                   <>
-                    Generator Repair &amp; Services<br className="hidden sm:block" /> Maintenance  in <span className="text-ember">Chennai</span>
+                    Diesel Generator Repair &amp; Maintenance<br className="hidden sm:block" /> in <span className="text-ember">Chennai</span>
                   </>
                 )}
               </h1>

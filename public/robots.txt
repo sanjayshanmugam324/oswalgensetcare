@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.oswalgensetcare.com/sitemap.xml
+Sitemap: https://enquiry.oswalgensetcare.in/sitemap.xml
