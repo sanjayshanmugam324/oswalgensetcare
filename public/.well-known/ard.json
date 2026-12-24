@@ -1,14 +1,21 @@
 {
+  "specVersion": "0.1",
   "name": "Oswal Genset Care",
   "description": "Diesel generator sales, rental, AMC maintenance and emergency repair services in Chennai and Tamil Nadu.",
   "url": "https://enquiry.oswalgensetcare.in/",
   "entries": [
     {
-      "id": "homepage",
-      "name": "Oswal Genset Care",
+      "identifier": "https://enquiry.oswalgensetcare.in/",
+      "displayName": "Oswal Genset Care",
       "description": "Diesel generator sales, rental, AMC maintenance and emergency repair services in Chennai and Tamil Nadu.",
-      "url": "https://enquiry.oswalgensetcare.in/",
-      "type": "website"
+      "website": "https://enquiry.oswalgensetcare.in/",
+      "mediaType": "text/html",
+      "representativeQueries": [
+        "Diesel generator sales in Chennai",
+        "Generator rental in Tamil Nadu",
+        "Generator AMC and maintenance",
+        "Emergency diesel generator repair"
+      ]
     }
   ]
 }
