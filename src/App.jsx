@@ -167,7 +167,7 @@ const serviceMenuItems = [
   ...servicePages.slice(1),
 ].map((service) => ({
   ...service,
-  href: '#quick-enquiry',
+  href: `/${encodeURIComponent(service.slug)}`,
 }))
 
 const serviceAreas = [
@@ -310,11 +310,11 @@ function getServiceWhatsappUrl(service) {
 }
 
 function getServicePageUrl(slug) {
-  return '#quick-enquiry'
+  return `/${encodeURIComponent(slug)}`
 }
 
 function getAreaPageUrl(slug) {
-  return '#quick-enquiry'
+  return `/${encodeURIComponent(slug)}`
 }
 
 function QuickEnquiryForm({ onSubmit, submitted, description, defaultService = '' }) {
@@ -488,7 +488,7 @@ function App() {
                 aria-expanded={activeMegaMenu === 'services'}
                 aria-controls={activeMegaMenu === 'services' ? 'services-mega-menu' : undefined}
                 onMouseEnter={() => setActiveMegaMenu('services')}
-                onClick={() => setActiveMegaMenu((current) => current === 'services' ? null : 'services')}
+                onClick={() => setActiveMegaMenu('services')}
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowDown') setActiveMegaMenu('services')
                 }}
@@ -512,7 +512,7 @@ function App() {
                 aria-expanded={activeMegaMenu === 'areas'}
                 aria-controls={activeMegaMenu === 'areas' ? 'service-area-mega-menu' : undefined}
                 onMouseEnter={() => setActiveMegaMenu('areas')}
-                onClick={() => setActiveMegaMenu((current) => current === 'areas' ? null : 'areas')}
+                onClick={() => setActiveMegaMenu('areas')}
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowDown') setActiveMegaMenu('areas')
                 }}
