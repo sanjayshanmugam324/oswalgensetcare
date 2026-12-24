@@ -371,6 +371,13 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const targetId = window.location.hash.slice(1)
+    if (!targetId) return
+
+    document.getElementById(decodeURIComponent(targetId))?.scrollIntoView()
+  }, [])
+
+  useEffect(() => {
     const robotsMeta = document.querySelector('meta[name="robots"]')
     if (unknownRoute) {
       document.title = '404 - Page Not Found | Oswal Genset Care'
