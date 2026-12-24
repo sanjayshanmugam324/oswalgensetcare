@@ -206,6 +206,46 @@ const serviceAreas = [
   { slug: 'hyderabad', name: 'Hyderabad', region: 'Telangana' },
 ]
 
+export const staticPagePaths = [
+  '/',
+  ...servicePages.map((service) => `/${service.slug}`),
+  ...serviceAreas.map((area) => `/${area.slug}`),
+]
+
+export function getPageSeo(pathname) {
+  const routeSlug = pathname.replace(/^\/+|\/+$/g, '')
+  const service = servicePages.find((item) => item.slug === routeSlug)
+  const area = serviceAreas.find((item) => item.slug === routeSlug)
+  const unknownRoute = routeSlug && !service && !area
+
+  if (unknownRoute) {
+    return {
+      title: '404 - Page Not Found | Oswal Genset Care',
+      description: 'The page you requested could not be found.',
+      canonical: null,
+      robots: 'noindex, follow',
+    }
+  }
+
+  const description = service
+    ? `${service.description} Contact Oswal Genset Care to discuss your site, capacity and preferred schedule.`
+    : area
+      ? `Enquire about diesel generator sales, rental, AMC or repair in ${area.name}. Share your kVA, brand and fault details to check service availability in ${area.name}${area.region ? `, ${area.region}` : ', Tamil Nadu'}.`
+      : 'Need generator repair, rental, sales or AMC in Chennai? Share your location, generator brand and kVA rating with Oswal Genset Care for a quote.'
+  const title = service
+    ? `${service.title} in Chennai & Tamil Nadu | Oswal Genset Care`
+    : area
+      ? `Diesel Generator Sales, Rental & Repair in ${area.name}, ${area.region || 'Tamil Nadu'} | Oswal Genset Care`
+      : 'Generator Repair & AMC in Chennai | Oswal Genset Care'
+
+  return {
+    title,
+    description,
+    canonical: `https://enquiry.oswalgensetcare.in${routeSlug ? `/${routeSlug}` : '/'}`,
+    robots: 'index, follow, max-image-preview:large',
+  }
+}
+
 const brands = ['CUMMINS', 'KIRLOSKAR', 'ASHOK LEYLAND', 'MAHINDRA', 'EICHER', 'TATA', 'ESCORTS', 'GREAVES', 'KOEL']
 
 const brandsIframeDocument = `<!doctype html>
@@ -341,7 +381,7 @@ function QuickEnquiryForm({ onSubmit, submitted, description, defaultService = '
   )
 }
 
-function App() {
+function App({ initialPath }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeMegaMenu, setActiveMegaMenu] = useState(null)
   const [openFaq, setOpenFaq] = useState(0)
@@ -349,22 +389,16 @@ function App() {
   const [brandsPanelVisible, setBrandsPanelVisible] = useState(false)
   const [mobileSocialOpen, setMobileSocialOpen] = useState(false)
   const megaMenuRef = useRef(null)
-  const routeSlug = window.location.pathname.replace(/^\/+|\/+$/g, '')
+  const pathname = initialPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname)
+  const routeSlug = pathname.replace(/^\/+|\/+$/g, '')
   const selectedService = servicePages.find((service) => service.slug === routeSlug)
   const selectedArea = serviceAreas.find((area) => area.slug === routeSlug)
   const unknownRoute = routeSlug && !selectedService && !selectedArea
   const landingPage = selectedService || selectedArea
   const breadcrumbLabel = selectedService?.title || selectedArea?.name || null
-  const heroDescription = selectedService
-    ? `${selectedService.description} Contact Oswal Genset Care to discuss your site, capacity and preferred schedule.`
-    : selectedArea
-      ? `Enquire about diesel generator sales, rental, AMC or repair in ${selectedArea.name}. Tell us the required kVA, equipment brand and fault details for a suitable response.`
-      : 'Oswal Genset Care is available in Chennai for diesel generator enquiries, rentals, annual maintenance and repair support. Share your capacity and location to discuss the next step.'
-  const pageTitle = selectedService
-    ? `${selectedService.title} in Chennai & Tamil Nadu | Oswal Genset Care`
-    : selectedArea
-      ? `Diesel Generator Sales, Rental & Repair in ${selectedArea.name}, ${selectedArea.region || 'Tamil Nadu'} | Oswal Genset Care`
-      : 'Generator Repair & AMC in Chennai | Oswal Genset Care'
+  const pageSeo = getPageSeo(pathname)
+  const heroDescription = pageSeo.description
+  const pageTitle = pageSeo.title
 
   useEffect(() => {
     document.getElementById('app-loading')?.remove()
@@ -581,7 +615,9 @@ function App() {
                 )}
               </h1>
               <p className="mt-7 max-w-[700px] text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
-                Get help with diesel generator repair, planned servicing and maintenance contracts for homes, offices and industrial sites. Share the generator make, capacity and operating condition so our team can discuss inspection, troubleshooting or AMC options.
+                {selectedService || selectedArea
+                  ? heroDescription
+                  : 'Get help with diesel generator repair, planned servicing and maintenance contracts for homes, offices and industrial sites. Share the generator make, capacity and operating condition so our team can discuss inspection, troubleshooting or AMC options.'}
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <a href={`tel:+${BUSINESS_PHONE}`} className="inline-flex h-[56px] items-center gap-3 rounded-lg bg-ember px-6 text-sm font-extrabold text-[#111315] transition hover:brightness-110"><Phone size={17} /> Call {BUSINESS_PHONE_DISPLAY}</a>

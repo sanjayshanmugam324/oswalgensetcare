@@ -3,6 +3,9 @@ RewriteEngine On
 # Prevent extension-injected or hosting-provider scripts from treating missing app routes as errors.
 Header always set Content-Security-Policy "upgrade-insecure-requests"
 
+# Canonicalize /index.html directly to the preferred homepage.
+RewriteRule ^index\.html$ https://enquiry.oswalgensetcare.in/ [R=301,L,NE]
+
 # Redirect the legacy domains and HTTP to the preferred HTTPS host.
 RewriteCond %{HTTP_HOST} ^(www\.)?oswalgensetcare\.com$ [NC,OR]
 RewriteCond %{HTTPS} !=on
@@ -11,11 +14,8 @@ RewriteRule ^ https://enquiry.oswalgensetcare.in%{REQUEST_URI} [R=301,L,NE]
 # Discovery files and static assets must stay out of application routing.
 RewriteRule ^(sitemap\.xml|robots\.txt|llms\.txt|\.well-known/.*|assets/.*)$ - [L]
 
-# Canonicalize /index.html and its variants.
-RewriteRule ^index\.html$ https://enquiry.oswalgensetcare.in/ [R=301,L,NE]
-
-# Approved clean routes use the SPA shell.
-RewriteRule ^(diesel-generator-sales|generator-rentals|generator-amc-maintenance|emergency-generator-repairs|chennai|coimbatore|madurai|tiruchirappalli|salem|tiruppur|erode|vellore|thanjavur|dindigul|thoothukudi|tirunelveli|nagercoil|hosur|karur|tiruvannamalai|cuddalore|villupuram|tiruvallur|chengalpattu|kanchipuram|keelkattalai|medavakkam|pallikaranai|madipakkam|kovilambakkam|nanganallur|velachery|guindy|tambaram|pondicherry|bengaluru|hyderabad)/?$ /index.html [L]
+# Serve pre-rendered HTML for approved routes.
+RewriteRule ^(diesel-generator-sales|generator-rentals|generator-amc-maintenance|emergency-generator-repairs|chennai|coimbatore|madurai|tiruchirappalli|salem|tiruppur|erode|vellore|thanjavur|dindigul|thoothukudi|tirunelveli|nagercoil|hosur|karur|tiruvannamalai|cuddalore|villupuram|tiruvallur|chengalpattu|kanchipuram|keelkattalai|medavakkam|pallikaranai|madipakkam|kovilambakkam|nanganallur|velachery|guindy|tambaram|pondicherry|bengaluru|hyderabad)/?$ /$1.html [END]
 
 # Let Apache return 404 for genuinely unknown paths.
 ErrorDocument 404 /404.html
