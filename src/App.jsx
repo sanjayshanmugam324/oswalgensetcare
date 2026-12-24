@@ -167,7 +167,7 @@ const serviceMenuItems = [
   ...servicePages.slice(1),
 ].map((service) => ({
   ...service,
-  href: `/${encodeURIComponent(service.slug)}`,
+  href: '/#quick-enquiry',
 }))
 
 const serviceAreas = [
@@ -310,11 +310,11 @@ function getServiceWhatsappUrl(service) {
 }
 
 function getServicePageUrl(slug) {
-  return `/${encodeURIComponent(slug)}`
+  return '/#quick-enquiry'
 }
 
 function getAreaPageUrl(slug) {
-  return `/${encodeURIComponent(slug)}`
+  return '/#quick-enquiry'
 }
 
 function QuickEnquiryForm({ onSubmit, submitted, description, defaultService = '' }) {
@@ -365,6 +365,10 @@ function App() {
     : selectedArea
       ? `Diesel Generator Sales, Rental & Repair in ${selectedArea.name}, ${selectedArea.region || 'Tamil Nadu'} | Oswal Genset Care`
       : 'Generator Repair & AMC in Chennai | Oswal Genset Care'
+
+  useEffect(() => {
+    document.getElementById('initial-content')?.remove()
+  }, [])
 
   useEffect(() => {
     const robotsMeta = document.querySelector('meta[name="robots"]')
