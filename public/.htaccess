@@ -1,5 +1,8 @@
 RewriteEngine On
 
+# Prevent extension-injected or hosting-provider scripts from treating missing app routes as errors.
+Header always set Content-Security-Policy "upgrade-insecure-requests"
+
 # Redirect the legacy domains and HTTP to the preferred HTTPS host.
 RewriteCond %{HTTP_HOST} ^(www\.)?oswalgensetcare\.com$ [NC,OR]
 RewriteCond %{HTTPS} !=on
