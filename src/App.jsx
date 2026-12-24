@@ -367,10 +367,6 @@ function App() {
       : 'Generator Repair & AMC in Chennai | Oswal Genset Care'
 
   useEffect(() => {
-    document.getElementById('initial-content')?.remove()
-  }, [])
-
-  useEffect(() => {
     const targetId = window.location.hash.slice(1)
     if (!targetId) return
 
